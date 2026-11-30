@@ -4,6 +4,7 @@ import type {
     Category,
     CreateCategory,
     UpdateCategory,
+    CategoriesFilters
 } from '../../types/category';
 
 function mapCategory(row: any): Category {
@@ -17,17 +18,42 @@ function mapCategory(row: any): Category {
 }
 
 // Get all categories
-export async function getAll(): Promise<Category[]> {
+export async function getAll(filters: CategoriesFilters={}): Promise<Category[]> {
     const db = await dbPromise;
 
-    const rows = await db.getAllAsync(`
-        SELECT c.id AS id, c.name AS name, c.type AS type, c.budget as  budget, c.profile_id AS profile_id
+    const { orderBy = 'name', order = 'DESC', budget } = filters;
+
+    let query = `
+        SELECT 
+            c.id AS id,
+            c.name AS name,
+            c.type AS type,
+            c.budget as budget,
+            c.profile_id AS profile_id
         FROM categories c
         INNER JOIN profiles p
             ON p.id = c.profile_id
         WHERE p.active = 1
-        ORDER BY name ASC
-    `);
+    `;
+
+    const params: (string | number)[] = [];
+
+    // Filter by amounts
+    if (budget == 'with') query += ` AND c.budget IS NOT NULL`;
+    else if (budget == 'without') query += ` AND c.budget IS NULL`;
+
+    // Order type
+    const orderColumns = {
+        name: 'c.name',
+        creation_date: 'c.id',
+    };
+
+    const column = orderColumns[orderBy];
+    const direction = order === 'ASC' ? 'ASC' : 'DESC';
+
+    query += ` ORDER BY ${column} ${direction}`;
+
+    const rows = await db.getAllAsync(query, ...params);
 
     return rows.map(mapCategory);
 }

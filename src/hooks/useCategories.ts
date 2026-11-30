@@ -6,6 +6,7 @@ import type {
     Category,
     CreateCategory,
     UpdateCategory,
+    CategoriesFilters
 } from '../types/category';
 
 export function useCategories() {
@@ -18,14 +19,14 @@ export function useCategories() {
     const [errorCategories, setError] = useState<Error | null>(null);
 
     // GET ALL CATEGORIES
-    const getCategories = useCallback(async () => {
+    const getCategories = useCallback(async (filters: CategoriesFilters={}) => {
         try {
             // Set loading and error states
             setLoading(true);
             setError(null);
 
             // Get the categories
-            const data = await categoriesRepository.getAll();
+            const data = await categoriesRepository.getAll(filters);
             setCategories(data);
 
             // Return the categories

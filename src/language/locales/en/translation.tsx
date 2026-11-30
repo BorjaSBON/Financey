@@ -45,12 +45,21 @@ export const LanguageEN = {
     categories: 'Categories',
     displayCategories: 'Display categories',
     newCategory: 'New category',
+    createCategory: 'Create category',
     modifyCategory: 'Modify category',
     deleteCategory: 'Delete category',
     addNewCategory: 'Add new category',
     categoryPlaceholder: 'Category name',
     errorCreateCategory: 'Error creating category',
     deleteCategoryTitle: 'Are you sure you want to delete the element? All the related transactions will be lost',
+
+    // Filters
+    nameHigher: 'Name (A to Z)',
+    nameLower: 'Name (Z to A)',
+    creationDateNewer: 'Creation date (New to Old)',
+    creationDateOlder: 'Creation date (Old to New)',
+    withBudget: 'With budget',
+    withoutBudget: 'Without budget',
 
     // TRANSACTIONS
     addNewTransaction: 'Add new transaction',

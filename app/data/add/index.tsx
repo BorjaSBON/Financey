@@ -199,7 +199,7 @@ const DataAdd = () => {
 
                 <View style={ styles.inputs }>
                     <Input name={ languages['category'] } type='select' addButton params={{ categoryType: expenseActive ? 'expense' : 'income' }} selectData={ categories_formatted } selectValue={ categorySelect } onSelect={ (item) => { setCategorySelect(item.value); }} />
-                    <Input name={ languages['concept'] } type='text' optional={ true } value={ concept } onChangeText={ setConcept } />
+                    <Input name={ languages['concept'] } type='text' optional={ true } value={ concept } placeholder={ languages['concept'] } onChangeText={ setConcept } />
                     <Input name={ languages['date'] } type='date' dateValue={ dateStart } onChange={ setDateStart } />
                     <Input name={ languages['frequency'] } type='select' selectData={ repeat_options } selectValue={ repeatedSelect } onSelect={ (item) => { setRepeatedSelect(item.value); }} />
                     { repeatedSelect !== 'no' && <Input name={ languages['endDate'] } type='date' dateValue={ dateEnd } minimumDate={ dateStart } onChange={ setDateEnd } /> }

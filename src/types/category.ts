@@ -20,3 +20,9 @@ export type UpdateCategory = {
     type: TransactionType;
     budget: number | null;
 };
+
+export type CategoriesFilters = {
+    orderBy?: 'name' | 'creation_date';
+    order?: 'ASC' | 'DESC';
+    budget?: string;
+};

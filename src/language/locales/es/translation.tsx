@@ -45,12 +45,21 @@ export const LanguageES = {
     categories: 'Categorías',
     displayCategories: 'Mostrar categorías',
     newCategory: 'Nueva categoría',
+    createCategory: 'Create category',
     modifyCategory: 'Modificar categoría',
     deleteCategory: 'Eliminar categoría',
     addNewCategory: 'Añadir nueva categoría',
     categoryPlaceholder: 'Nombre de la categoría',
     errorCreateCategory: 'Error creando categoría',
     deleteCategoryTitle: '¿Estás seguro que quieres eliminar la categoría? Todas las transacciones relacionadas se perderán',
+
+    // Filters
+    nameHigher: 'Nombre (A a Z)',
+    nameLower: 'Nombre (Z a A)',
+    creationDateNewer: 'Fecha de creación (Nuevas a Antiguas)',
+    creationDateOlder: 'Fecha de creación (Antiguas a Nuevas)',
+    withBudget: 'Con presupuesto',
+    withoutBudget: 'Sin presupuesto',
 
     // TRANSACTIONS
     addNewTransaction: 'Añadir nueva transacción',

@@ -66,7 +66,7 @@ const createStyles = (colors: ThemeColors) =>
             rowGap: 20,
             width: '100%',
             paddingTop: 25,
-            paddingBottom: 45,
+            paddingBottom: 35,
             marginBottom: -40,
             paddingHorizontal: 30,
             borderTopLeftRadius: 20,

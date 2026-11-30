@@ -194,7 +194,7 @@ const DataModify = () => {
 
                         <View style={ styles.inputs }>
                             <Input name={ languages['category'] } type='select' addButton params={{ categoryType: expenseActive ? 'expense' : 'income' }} selectData={ categories_formatted } selectValue={ selectValue } onSelect={ (item) => { setSelectValue(item.value); }} />
-                            <Input name={ languages['concept'] } type='text' optional={ true } value={ concept } onChangeText={ setConcept } />
+                            <Input name={ languages['concept'] } type='text' optional={ true } value={ concept } placeholder={ languages['concept'] } onChangeText={ setConcept } />
                             <Input name={ languages['date'] } type='date' dateValue={ date } onChange={ setDate } />
                         </View>
 

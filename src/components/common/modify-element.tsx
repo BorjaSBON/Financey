@@ -66,13 +66,13 @@ const createStyles = (colors: ThemeColors) =>
 
         popup: {
             position: 'absolute',
-            bottom: 40,
+            bottom: 35,
             display: 'flex',
             flexDirection: 'column',
             rowGap: 15,
             width: '100%',
             paddingTop: 25,
-            paddingBottom: 45,
+            paddingBottom: 35,
             marginBottom: -40,
             paddingHorizontal: 50,
             borderTopLeftRadius: 20,
