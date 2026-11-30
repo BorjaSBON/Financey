@@ -41,6 +41,17 @@ export const LanguageES = {
     // LOGIN
     quesionWelcome: '¿Cómo quieres que te llamemos?',
 
+    // CATEGORIES
+    categories: 'Categorías',
+    displayCategories: 'Mostrar categorías',
+    newCategory: 'Nueva categoría',
+    modifyCategory: 'Modificar categoría',
+    deleteCategory: 'Eliminar categoría',
+    addNewCategory: 'Añadir nueva categoría',
+    categoryPlaceholder: 'Nombre de la categoría',
+    errorCreateCategory: 'Error creando categoría',
+    deleteCategoryTitle: '¿Estás seguro que quieres eliminar la categoría? Todas las transacciones relacionadas se perderán',
+
     // TRANSACTIONS
     addNewTransaction: 'Añadir nueva transacción',
     displayFilter: 'Mostrar filtros',
@@ -94,15 +105,19 @@ export const LanguageES = {
     // Data
     data: 'Datos',
     currency: 'Moneda',
-    categories: 'Categorías',
     importData: 'Importar datos',
     exportData: 'Exportar datos',
+
+    // Navigation
+    navigation: 'Navegación',
+    charts: 'Gráficas',
 
     // Account
     account: 'Cuenta',
     informationAccount: 'Información de la cuenta',
     changeAccount: 'Cambiar de cuenta',
     changeUsername: 'Cambiar nombre de usuario',
+    modifyAccount: 'Modificar nombre de usuario',
     deleteAccount: 'Eliminar cuenta',
     newUsername: 'Nuevo usuario',
     errorLimitUsername: 'El nombre de usuario debe tener menos de 15 carácteres',
@@ -114,18 +129,6 @@ export const LanguageES = {
     informationApp: 'Información de la aplicación',
     resetApp: 'Resetear aplicación',
     resetAppTitle: '¿Estás seguro que quieres resetear la aplicación? Toda la información se perderá permanentemente',
-
-    // CATEGORIES
-    addCategory: 'Añadir categoría',
-    newCategory: 'Nueva categoría',
-    createCategory: 'Crear categoría',
-    modifyAccount: 'Modificar nombre de usuario',
-    modifyCategory: 'Modificar categoría',
-    deleteCategory: 'Eliminar categoría',
-    addNewCategory: 'Add new category',
-    categoryPlaceholder: 'Nombre de la categoría',
-    errorCreateCategory: 'Error creando categoría',
-    deleteCategoryTitle: '¿Estás seguro que quieres eliminar la categoría? Todas las transacciones relacionadas se perderán',
 
     // ACCOUNT
     // Profile

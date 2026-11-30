@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { StyleSheet, View, ActivityIndicator } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Values } from '@constants/values';
 
@@ -13,27 +14,38 @@ import { ThemedButton } from '@ui/themed-button';
 
 import Input from '@components/common/input';
 import TypeButtons from '@components/data/type-buttons';
+import DeleteElement from '@components/common/delete-element';
 
+import { useTransactions } from '@/src/hooks/useTransactions';
 import { useCategories } from '@/src/hooks/useCategories';
 import { useProfiles } from '@/src/hooks/useProfiles';
 
-const DataAdd = () => {
+const DataModify = () => {
     // Theme
     const { colors } = useTheme();
     const styles = createStyles(colors);
 
     // Traductions
     const { languages } = useLanguage();
-
+    
     // Database
-    const { createCategory, loadingCategories } = useCategories();
-    const { modifyProfileLastAction, loadingProfiles } = useProfiles();
+    const { removeTransactionsByCategory, loadingTransactions } = useTransactions();
+    const { category, getCategory, modifyCategory, removeCategory, loadingCategories } = useCategories();
+    const { modifyProfileLastAction, modifyProfileDataDeleted } = useProfiles();
 
-    // Type active
-    const { categoryType } = useLocalSearchParams<{ categoryType: string }>();
+    // ID of the element
+    const { id } = useLocalSearchParams<{ id: string }>();
+
+    useEffect(() => {
+        const loadCategory = async () => {
+            await getCategory(Number(id));
+        };
+
+        loadCategory();
+    }, [id]);
 
     // Active type
-    const [expenseActive, setExpenseActive] = useState(categoryType === 'income' ? false : true);
+    const [expenseActive, setExpenseActive] = useState(true);
 
     // Category name
     const [name, setName] = useState('');
@@ -41,11 +53,33 @@ const DataAdd = () => {
     // Budget amount
     const [budget, setBudget] = useState('');
 
+    // Delete popup
+    const [deleteElementPopup, setDeleteElementPopup] = useState(false);
+    const activeDeleteElementPopup = () => {
+        setDeleteElementPopup(prev => !prev);
+    }
+
     // Error
     const [error, setError] = useState<String | null>(null);
 
-    // Add button
-    async function addCategory() {
+    // Load transaction data into the form
+    useEffect(() => {
+        if (!category) {
+            return;
+        }
+
+        // Get the budget
+        const budget = category.budget;
+
+        setName(category.name);
+        setExpenseActive(category.type === 'expense');
+
+        if (budget) setBudget(String(budget / 100));
+    }, [category]);
+
+    // MODIFY CATEGORY ACTION
+    async function modidyCategoryAction() {
+        // Check if the values are valid
         if (!name) {
             setError(languages['errorInputs']);
             return;
@@ -72,26 +106,39 @@ const DataAdd = () => {
             budgetInCents = Math.round(Number(budget.replace(',', '.')) * 100);
         }
 
-        try {
-            // Create the category
-            await createCategory({ name: name, type: expenseActive ? 'expense' : 'income', budget: budgetInCents });
+        // Modify category
+        await modifyCategory({ id: Number(id), name: name, type: expenseActive ? 'expense' : 'income', budget: budgetInCents });
 
-            // Modify profile
-            await modifyProfileLastAction({ lastAction: 'createCategory' });
+        // Modify profile
+        await modifyProfileLastAction({ lastAction: 'modifyCategory' });
 
-            router.back();
-        } catch (err) {
-            const error = err instanceof Error ? err : new Error(languages['errorCreateCategory']);
-            setError(error.message);
-        }
+        // Return to the prevous page
+        router.back();
     };
 
-    if (loadingCategories || loadingProfiles) {
-        return <ActivityIndicator />;
+    // DELETE CATEGORY ACTION
+    async function deleteCategoryAction() {
+        // Remove the transactions related to the category
+        const count = await removeTransactionsByCategory(Number(id));
+
+        // Remove the category
+        await removeCategory(Number(id));
+
+        // Modify the profile
+        await modifyProfileDataDeleted(count);
+        await modifyProfileLastAction({ lastAction: 'deleteCategory' });
+
+        // Return to the prevous page
+        router.back();
     }
 
+    // Check if the data is loaded
+    if (loadingTransactions || loadingCategories) {
+        return <ActivityIndicator />;
+    }
+    
     return (
-        <View style={{ height: '100%', width: '100%' }}>
+        <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
             <View style={ styles.container }>
                 <TypeButtons expenseActive={ expenseActive } expenseOnPress={ () => setExpenseActive(true) } incomeOnPress={ () => setExpenseActive(false) } />
 
@@ -102,21 +149,28 @@ const DataAdd = () => {
 
                 { error && <ThemedText weight='light' style={ styles.error }>{ error }</ThemedText> }
 
-                <View style={ styles.add }>
-                    <ThemedButton label={ languages['add'] } type='default' onPress={ addCategory } />
+                <View style={ styles.buttons }>
+                    <ThemedButton label={ languages['delete'] } type='delete' onPress={ activeDeleteElementPopup } />
+                    <ThemedButton label={ languages['modify'] } type='default' onPress={ modidyCategoryAction }/>
+                    <ThemedButton label={ languages['cancel'] } type='default' onPress={ () => { router.back() } }/>
                 </View>
             </View>
-        </View>
+
+            <DeleteElement active={ deleteElementPopup } title={ languages['deleteCategoryTitle'] } titleButton='delete' deleteAction={ deleteCategoryAction } cancelAction={ activeDeleteElementPopup } />
+        </SafeAreaView>
     );
 };
 
-export default DataAdd;
+export default DataModify;
 
 const createStyles = (colors: ThemeColors) =>
     StyleSheet.create({
         container: {
             flex: 1,
+            top: Values.topHeader,
             width: '100%',
+            height: '100%',
+            paddingBottom: Values.paddingBottom,
         },
 
         amountInput: {
@@ -127,17 +181,6 @@ const createStyles = (colors: ThemeColors) =>
             marginTop: 10,
         },
 
-        amountValue: {
-            fontSize: 28,
-            color: colors.fontPrimary,
-        },
-
-        amountUnit: {
-            fontSize: 16,
-            marginVertical: 'auto',
-            marginBottom: 14,
-        },
-
         inputs: {
             display: 'flex',
             flexDirection: 'column',
@@ -145,15 +188,10 @@ const createStyles = (colors: ThemeColors) =>
             marginVertical: 10,
         },
 
-        pairButtons: {
+        buttons: {
             display: 'flex',
-            flexDirection: 'row',
-            columnGap: 8,
-            position: 'relative',
-            width: '49%',
-        },
-
-        add: {
+            flexDirection: 'column',
+            rowGap: 10,
             marginTop: 15,
             marginHorizontal: 'auto',
         },

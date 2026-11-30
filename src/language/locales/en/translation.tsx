@@ -41,6 +41,17 @@ export const LanguageEN = {
     // LOGIN
     quesionWelcome: 'What would you like us to call you?',
 
+    // CATEGORIES
+    categories: 'Categories',
+    displayCategories: 'Display categories',
+    newCategory: 'New category',
+    modifyCategory: 'Modify category',
+    deleteCategory: 'Delete category',
+    addNewCategory: 'Add new category',
+    categoryPlaceholder: 'Category name',
+    errorCreateCategory: 'Error creating category',
+    deleteCategoryTitle: 'Are you sure you want to delete the element? All the related transactions will be lost',
+
     // TRANSACTIONS
     addNewTransaction: 'Add new transaction',
     displayFilter: 'Display filters',
@@ -94,15 +105,19 @@ export const LanguageEN = {
     // Data
     data: 'Data',
     currency: 'Currency',
-    categories: 'Categories',
     importData: 'Import data',
     exportData: 'Export data',
+
+    // Navigation
+    navigation: 'Navigation',
+    charts: 'Charts',
 
     // Account
     account: 'Account',
     informationAccount: 'Information of the account',
     changeAccount: 'Change account',
     changeUsername: 'Change username',
+    modifyAccount: 'Modify username',
     deleteAccount: 'Delete account',
     newUsername: 'New username',
     errorLimitUsername: 'The username must be less than 15 characters',
@@ -114,18 +129,6 @@ export const LanguageEN = {
     informationApp: 'Information of the app',
     resetApp: 'Reset application',
     resetAppTitle: 'Are you sure you want to reset the application? All the information will be permanently lost',
-
-    // CATEGORIES
-    addCategory: 'Add category',
-    newCategory: 'New category',
-    createCategory: 'Create category',
-    modifyAccount: 'Modify username',
-    modifyCategory: 'Modify category',
-    deleteCategory: 'Delete category',
-    addNewCategory: 'Add new category',
-    categoryPlaceholder: 'Category name',
-    errorCreateCategory: 'Error creating category',
-    deleteCategoryTitle: 'Are you sure you want to delete the element? All the related transactions will be lost',
 
     // ACCOUNT
     // Profile

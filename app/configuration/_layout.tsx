@@ -24,10 +24,6 @@ const ConfigurationLayout = () => {
     const pathname = usePathname();
 
     const getTitle = () => {
-        if (/^\/configuration\/data\/categories\/modify\/\d+$/.test(pathname)) {
-            return languages['modifyCategory'];
-        }
-
         switch (pathname) {
             case '/configuration/account/information':
                 return languages['informationAccount'];
@@ -35,10 +31,6 @@ const ConfigurationLayout = () => {
                 return languages['changeAccount'];
             case '/configuration/application':
                 return languages['informationApp'];
-            case '/configuration/data/categories':
-                return languages['categories'];
-            case '/configuration/data/categories/add':
-                return languages['addCategory'];
             case '/configuration/data/import_data':
                 return languages['importData'];
             case '/configuration/data/export_data':
@@ -76,7 +68,7 @@ const createStyles = (colors: ThemeColors) =>
             flex: 1,
             backgroundColor: colors.backgroundPrimary,
             top: Values.topHeader,
-            paddingBottom: Values.paddingBottom,
+            paddingBottom: 55,
         },
 
         slot: {

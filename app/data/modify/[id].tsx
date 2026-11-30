@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import { StyleSheet, View, TextInput, ActivityIndicator } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Values } from '@constants/values';
@@ -36,7 +36,7 @@ const DataModify = () => {
     
     // Database
     const { transaction, getTransaction, modifyTransaction, removeTransaction, loadingTransactions } = useTransactions();
-    const { categories, loadingCategories } = useCategories();
+    const { categories, getCategories, loadingCategories } = useCategories();
     const { modifyProfileDataModified, modifyProfileDataDeleted } = useProfiles();
 
     // ID of the element
@@ -49,6 +49,17 @@ const DataModify = () => {
 
         loadTransaction();
     }, [id]);
+
+    // Load the categories
+    useFocusEffect(
+        useCallback(() => {
+            const loadCategories = async () => {
+                await getCategories();
+            };
+
+            loadCategories();
+        }, [])
+    );
 
     // Active type
     const [expenseActive, setExpenseActive] = useState(true);

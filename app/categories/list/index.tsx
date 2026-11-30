@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { FlatList, StyleSheet, View, ActivityIndicator } from 'react-native';
-import { router } from 'expo-router';
+import { useFocusEffect, router } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Values } from '@constants/values';
 
@@ -24,14 +25,25 @@ const Categories = () => {
     const { languages } = useLanguage();
 
     // Database
-    const { categories, loadingCategories } = useCategories();
+    const { categories, getCategories, loadingCategories } = useCategories();
+
+    // Load the categories
+    useFocusEffect(
+        useCallback(() => {
+            const loadCategories = async () => {
+                await getCategories();
+            };
+
+            loadCategories();
+        }, [])
+    );
 
     // Active type
     const [expenseActive, setExpenseActive] = useState(true);
     let categories_selected = categories.filter(item => item.type === (expenseActive ? 'expense' : 'income'));
     
     return (
-        <View style={{ height: '100%', width: '100%' }}>
+        <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
             <View style={ styles.container }>
                 <View style={ styles.sections }>
                     <TypeButtons expenseActive={ expenseActive } expenseOnPress={ () => { setExpenseActive(true); } } incomeOnPress={ () => { setExpenseActive(false); } } />
@@ -39,7 +51,7 @@ const Categories = () => {
                     <View style={ styles.section }>
                         <ThemedText style={ styles.title } weight='medium'>{ languages['newCategory'] }</ThemedText>
                         <View style={ styles.elements }>
-                            <NewCategory onPress={ () => { router.push({ pathname: '/configuration/data/categories/add', params: { categoryType: expenseActive ? 'expense' : 'income' } })} } />
+                            <NewCategory onPress={ () => { router.push({ pathname: '/categories/add', params: { categoryType: expenseActive ? 'expense' : 'income' } })} } />
                         </View>
                     </View>
 
@@ -54,7 +66,7 @@ const Categories = () => {
                                     renderItem={({ item }) => {
                                         return (<CategoryElement key={ item.name } title={ item.name } type={ item.type } onPress={ () => {
                                             router.push({
-                                                pathname: '/configuration/data/categories/modify/[id]',
+                                                pathname: '/categories/modify/[id]',
                                                 params: { id: item.id.toString() },
                                             })
                                         }} />)
@@ -65,7 +77,7 @@ const Categories = () => {
                     </View>
                 </View>
             </View>
-        </View>
+        </SafeAreaView>
     );
 };
 
@@ -75,7 +87,10 @@ const createStyles = (colors: ThemeColors) =>
     StyleSheet.create({
         container: {
             flex: 1,
+            top: Values.topHeader,
             width: '100%',
+            height: '100%',
+            paddingBottom: Values.paddingBottom,
         },
             
         sections: {

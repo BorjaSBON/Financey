@@ -137,7 +137,7 @@ const HomeScreen = () => {
                                     <AddIcon size={ 44 } backgroundColor={ colors.iconColor } iconColor={colors.iconBackground} />
                                 </Pressable>
 
-                                <Pressable onPress={ () => router.push('/configuration/data/categories') }>
+                                <Pressable onPress={ () => router.push('/categories/list') }>
                                     <CategoriesIcon backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
                                 </Pressable>
 

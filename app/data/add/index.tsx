@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { StyleSheet, View, TextInput, ActivityIndicator } from 'react-native';
-import { router } from 'expo-router';
+import { useFocusEffect, router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Values } from '@constants/values';
@@ -34,7 +34,7 @@ const DataAdd = () => {
     const { currencyInfo } = useCurrency();
 
     // Database
-    const { categories, loadingCategories } = useCategories();
+    const { categories, getCategories, loadingCategories } = useCategories();
     const { createTransaction } = useTransactions();
     const { profile, modifyProfileDataAdded, loadingProfiles } = useProfiles();
     
@@ -46,6 +46,17 @@ const DataAdd = () => {
     const [dateStart, setDateStart] = useState<Date | null>(null);
     const [repeatedSelect, setRepeatedSelect] = useState('no');
     const [dateEnd, setDateEnd] = useState<Date | null>(null);
+
+    // Load the categories
+    useFocusEffect(
+        useCallback(() => {
+            const loadCategories = async () => {
+                await getCategories();
+            };
+
+            loadCategories();
+        }, [])
+    );
 
     // Categories
     let categories_selected = categories.filter(item => item.type === (expenseActive ? 'expense' : 'income'));
