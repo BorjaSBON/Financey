@@ -60,11 +60,10 @@ const DataModify = () => {
         };
     });
 
-    // Category select
+    // Transaction data
     const [selectValue, setSelectValue] = useState('');
-
-    // Amount and date value
     const [amount, setAmount] = useState('');
+    const [concept, setConcept] = useState('');
     const [date, setDate] = useState<Date | null>(null);
 
     // Delete popup
@@ -83,6 +82,7 @@ const DataModify = () => {
         }
 
         setAmount(String(transaction.amount / 100));
+        if (transaction.concept) setConcept(transaction.concept);
         setDate(new Date(transaction.date));
         setSelectValue(transaction.categoryName.toLowerCase());
         setExpenseActive(transaction.type === 'expense');
@@ -119,6 +119,7 @@ const DataModify = () => {
             type: expenseActive ? 'expense' : 'income',
             amount: amountInCents,
             categoryId: categories_selected.find(item => item.name.toLowerCase() === selectValue)?.id || 1,
+            concept: concept != '' ? concept : null,
             date: date.toISOString(),
         });
 
@@ -182,6 +183,7 @@ const DataModify = () => {
 
                         <View style={ styles.inputs }>
                             <Input name={ languages['category'] } type='select' addButton params={{ categoryType: expenseActive ? 'expense' : 'income' }} selectData={ categories_formatted } selectValue={ selectValue } onSelect={ (item) => { setSelectValue(item.value); }} />
+                            <Input name={ languages['concept'] } type='text' optional={ true } value={ concept } onChangeText={ setConcept } />
                             <Input name={ languages['date'] } type='date' dateValue={ date } onChange={ setDate } />
                         </View>
 

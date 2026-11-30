@@ -41,6 +41,7 @@ const DataAdd = () => {
     // Inputs values
     const [expenseActive, setExpenseActive] = useState(true);
     const [categorySelect, setCategorySelect] = useState('');
+    const [concept, setConcept] = useState('');
     const [amount, setAmount] = useState('');
     const [dateStart, setDateStart] = useState<Date | null>(null);
     const [repeatedSelect, setRepeatedSelect] = useState('no');
@@ -130,18 +131,15 @@ const DataAdd = () => {
                     amount: amountInCents,
                     profileId: profile?.id || 1,
                     categoryId: categories_selected.find(item => item.name.toLowerCase() === categorySelect)?.id || 1,
+                    concept: concept != '' ? concept : null,
                     date: currentDate.toISOString(),
                 });
 
                 await modifyProfileDataAdded();
 
-                if (repeatedSelect === 'daily') {
-                    currentDate.setDate(currentDate.getUTCDate() + 1);
-                } else if (repeatedSelect === 'weekly') {
-                    currentDate.setDate(currentDate.getUTCDate() + 7);
-                } else if (repeatedSelect === 'monthly') {
-                    currentDate = getMontlyDate(currentDate, dateStart.getUTCDate());
-                }
+                if (repeatedSelect === 'daily') currentDate.setDate(currentDate.getUTCDate() + 1);
+                else if (repeatedSelect === 'weekly') currentDate.setDate(currentDate.getUTCDate() + 7);
+                else if (repeatedSelect === 'monthly') currentDate = getMontlyDate(currentDate, dateStart.getUTCDate());
             }
         } else {
             await createTransaction({
@@ -149,6 +147,7 @@ const DataAdd = () => {
                 amount: amountInCents,
                 profileId: profile?.id || 1,
                 categoryId: categories_selected.find(item => item.name.toLowerCase() === categorySelect)?.id || 1,
+                concept: concept != '' ? concept : null,
                 date: dateStart ? dateStart.toISOString() : new Date().toISOString(),
             });
 
@@ -189,6 +188,7 @@ const DataAdd = () => {
 
                 <View style={ styles.inputs }>
                     <Input name={ languages['category'] } type='select' addButton params={{ categoryType: expenseActive ? 'expense' : 'income' }} selectData={ categories_formatted } selectValue={ categorySelect } onSelect={ (item) => { setCategorySelect(item.value); }} />
+                    <Input name={ languages['concept'] } type='text' optional={ true } value={ concept } onChangeText={ setConcept } />
                     <Input name={ languages['date'] } type='date' dateValue={ dateStart } onChange={ setDateStart } />
                     <Input name={ languages['frequency'] } type='select' selectData={ repeat_options } selectValue={ repeatedSelect } onSelect={ (item) => { setRepeatedSelect(item.value); }} />
                     { repeatedSelect !== 'no' && <Input name={ languages['endDate'] } type='date' dateValue={ dateEnd } minimumDate={ dateStart } onChange={ setDateEnd } /> }

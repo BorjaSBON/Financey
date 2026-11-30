@@ -18,6 +18,7 @@ interface TransactionProps {
     // Variables
     type: string;
     category: string;
+    concept?: string | null;
     value: number;
     date: string;
 
@@ -35,7 +36,7 @@ interface TransactionHeaderProp {
     title: string;
 }
 
-export function TransactionElement({ type, category, value, date, onPress }: TransactionProps) {
+export function TransactionElement({ type, category, concept=null, value, date, onPress }: TransactionProps) {
     // Theme
     const { colors } = useTheme();
     const styles = createStyles(colors);
@@ -66,7 +67,10 @@ export function TransactionElement({ type, category, value, date, onPress }: Tra
             onPress={ onPress }
         >
             <View style={ styles.transactionHeader }>
-                <ThemedText style={ styles.category } weight='regular'>{ category }</ThemedText>
+                <ThemedText style={ styles.category } weight='regular'>
+                    { category }
+                    { concept != null && concept != '' && <ThemedText style={ styles.concept } weight='light'> - { concept }</ThemedText> }
+                </ThemedText>
                 <ThemedText style={[ styles.value, valueColor ]} weight='medium'>
                     { ReadableNumber(value) }
                     <ThemedText style={[ styles.unit, valueColor ]} weight='regular'> { currencyInfo.symbol }</ThemedText>
@@ -209,12 +213,18 @@ const createStyles = (colors: ThemeColors) =>
 
         category: {
             fontSize: 13,
+            maxWidth: '75%',
+        },
+
+        concept: {
+            fontSize: 11,
         },
 
         value: {
             fontSize: 13,
             height: '100%',
-            textAlignVertical: 'bottom',
+            textAlign: 'end',
+            textAlignVertical: 'center',
             letterSpacing: 0,
         },
 

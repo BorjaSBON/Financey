@@ -44,6 +44,7 @@ export async function initializeDatabase() {
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             type TEXT NOT NULL CHECK (type IN ('income', 'expense')),
             amount INTEGER NOT NULL,
+            concept TEXT,
             profile_id INTEGER NOT NULL,
             category_id INTEGER NOT NULL,
             date TEXT NOT NULL,
@@ -77,12 +78,17 @@ export async function initializeDatabase() {
         );
     `);
 
-    const columns = await db.getAllAsync<{
+    const columnsCategories = await db.getAllAsync<{
         name: string;
     }>(`PRAGMA table_info(categories)`);
 
-    const hasType = columns.some((column) => column.name === 'type');
-    const hasBudget = columns.some((column) => column.name === 'budget');
+    const columnsTransactions = await db.getAllAsync<{
+        name: string;
+    }>(`PRAGMA table_info(transactions)`);
+
+    const hasType = columnsCategories.some((column) => column.name === 'type');
+    const hasBudget = columnsCategories.some((column) => column.name === 'budget');
+    const hasConcept = columnsTransactions.some((column) => column.name === 'concept');
 
     if (!hasType) {
         await db.execAsync(`
@@ -95,6 +101,13 @@ export async function initializeDatabase() {
         await db.execAsync(`
             ALTER TABLE categories
             ADD COLUMN budget INTEGER;
+        `);
+    }
+
+    if (!hasConcept) {
+        await db.execAsync(`
+            ALTER TABLE transactions
+            ADD COLUMN concept TEXT;
         `);
     }
 }

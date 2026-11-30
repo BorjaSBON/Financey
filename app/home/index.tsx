@@ -46,6 +46,7 @@ const HomeScreen = () => {
     const [ idLastTransaction, setIdLastTransaction ] = useState(0);
     const [ typeLastTransaction, setTypeLastTransaction ] = useState('expense');
     const [ categoryLastTransaction, setCategoryLastTransaction ] = useState('General');
+    const [ concept, setConcept ] = useState('');
     const [ amountLastTransaction, setAmountLastTransaction ] = useState(0);
     const [ dateLastTransaction, setDateLastTransaction ] = useState(new Date());
 
@@ -66,6 +67,7 @@ const HomeScreen = () => {
                     setIdLastTransaction(transaction.id);
                     setTypeLastTransaction(transaction.type);
                     setCategoryLastTransaction(transaction.categoryName);
+                    setConcept(transaction.concept ?? '');
                     setAmountLastTransaction(transaction.amount);
                     setDateLastTransaction(new Date(transaction.date));
                 }
@@ -149,7 +151,7 @@ const HomeScreen = () => {
                             <ThemedText style={ styles.title } weight='medium'>{ languages['lastTransactionAdded'] }</ThemedText>
                             <View style={ styles.elements }>
                                 { lastTransactionAdded == null ? <View style={ styles.emptyElement } /> :
-                                    <TransactionElement type={ typeLastTransaction } category={ categoryLastTransaction } value={ amountLastTransaction } date={ String(dateLastTransaction) } onPress={ () => { router.push({
+                                    <TransactionElement type={ typeLastTransaction } category={ categoryLastTransaction } concept={ concept } value={ amountLastTransaction } date={ String(dateLastTransaction) } onPress={ () => { router.push({
                                         pathname: '/data/modify/[id]',
                                         params: {
                                             id: idLastTransaction.toString(),

@@ -202,7 +202,7 @@ const DataList = () => {
                                                 return (<TransactionHeader title={ item.title } />);
                                             }
 
-                                            return (<TransactionElement type={ item.type } category={ item.categoryName } value={ item.amount } date={ item.date } onPress={ () =>
+                                            return (<TransactionElement type={ item.type } category={ item.categoryName } concept={ item.concept } value={ item.amount } date={ item.date } onPress={ () =>
                                                 router.push({
                                                     pathname: '/data/modify/[id]',
                                                     params: { id: item.id.toString() },

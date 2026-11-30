@@ -7,6 +7,7 @@ export type Transaction = {
     profileId: number;
     categoryId: number;
     categoryName: string;
+    concept: string | null;
     date: string;
     createdAt: string;
     updatedAt: string;
@@ -17,6 +18,7 @@ export type CreateTransaction = {
     amount: number;
     profileId: number;
     categoryId: number;
+    concept: string | null;
     date: string;
 };
 
@@ -25,6 +27,7 @@ export type UpdateTransaction = {
     type: TransactionType;
     amount: number;
     categoryId: number;
+    concept: string | null;
     date: string;
 };
 

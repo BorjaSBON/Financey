@@ -15,6 +15,7 @@ function mapTransaction(row: any): Transaction {
         profileId: row.profile_id,
         categoryId: row.category_id,
         categoryName: row.category_name,
+        concept: row.concept,
         date: row.date,
         createdAt: row.created_at,
         updatedAt: row.updated_at,
@@ -44,6 +45,7 @@ export async function getAll(filters: TransactionFilters={}): Promise<Transactio
             t.profile_id,
             t.category_id,
             c.name AS category_name,
+            t.concept,
             t.date,
             t.created_at,
             t.updated_at
@@ -127,6 +129,7 @@ export async function getById(id: number): Promise<Transaction> {
                 t.profile_id,
                 t.category_id,
                 c.name AS category_name,
+                t.concept,
                 t.date,
                 t.created_at,
                 t.updated_at
@@ -155,16 +158,18 @@ export async function create(transaction: CreateTransaction): Promise<number> {
                 amount,
                 profile_id,
                 category_id,
+                concept,
                 date,
                 created_at,
                 updated_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `,
         transaction.type,
         transaction.amount,
         transaction.profileId,
         transaction.categoryId,
+        transaction.concept,
         transaction.date,
         now,
         now
@@ -186,6 +191,7 @@ export async function modify(transaction: UpdateTransaction): Promise<void> {
                 type = ?,
                 amount = ?,
                 category_id = ?,
+                concept = ?,
                 date = ?,
                 updated_at = ?
             WHERE id = ?
@@ -193,6 +199,7 @@ export async function modify(transaction: UpdateTransaction): Promise<void> {
         transaction.type,
         transaction.amount,
         transaction.categoryId,
+        transaction.concept,
         transaction.date,
         now,
         transaction.id,
@@ -316,6 +323,7 @@ export async function getLastTransaction(): Promise<Transaction | null> {
                 t.profile_id,
                 t.category_id,
                 c.name AS category_name,
+                t.concept,
                 t.date,
                 t.created_at,
                 t.updated_at
@@ -349,6 +357,7 @@ export async function getLastTransactionAdded(): Promise<Transaction | null> {
                 t.profile_id,
                 t.category_id,
                 c.name AS category_name,
+                t.concept,
                 t.date,
                 t.created_at,
                 t.updated_at

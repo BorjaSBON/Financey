@@ -20,6 +20,8 @@ export const LanguageEN = {
     enter: 'Enter',
     filterAction: 'Filter',
 
+    concept: 'Concept',
+
     date: 'Date',
     dateFormat: 'en-GB',
 
