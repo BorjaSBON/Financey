@@ -150,6 +150,9 @@ const DataModify = () => {
 
     // DELETE TRANSACTION ACTION
     async function deleteTransactionAction() {
+        // Hide the popup
+        setDeleteElementPopup(false);
+
         // Remove the transaction
         await removeTransaction(transaction?.id || 0);
 

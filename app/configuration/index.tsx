@@ -52,6 +52,9 @@ const ConfigurationScreen = () => {
     
     // Button action
     const changeUsernameAction = async () => {
+        // Hide the popup
+        setChangeUsernamePopup(false);
+
         // Check if the username if filled
         if (username === '') {
             return;
@@ -74,6 +77,9 @@ const ConfigurationScreen = () => {
 
     // DELETE ACCOUNT ACTION
     const deleteAccountAction = async () => {
+        // Hide the popup
+        setDeleteAccountPopup(false);
+
         // Remove transactions
         await removeTransactions();
 
@@ -89,6 +95,9 @@ const ConfigurationScreen = () => {
 
     // RESET APP ACTION
     const resetAppAction = async () => {
+        // Hide the popup
+        setResetAppPopup(false);
+
         // Reset database
         await resetDatabase();
 
@@ -126,15 +135,6 @@ const ConfigurationScreen = () => {
                                 <ConfCurrencySelect />
                                 <ConfElement title={ languages['importData'] } onPress={ () => router.push({pathname: '/future', params: { information01: languages['futureImportInfo1'], information02: languages['futureImportInfo2'] }}) } />
                                 <ConfElement title={ languages['exportData'] } onPress={ () => router.push({pathname: '/future', params: { information01: languages['futureExportInfo'] }}) } />
-                            </View>
-                        </View>
-
-                        <View style={ styles.section }>
-                            <ThemedText style={ styles.title } weight='medium'>{ languages['navigation'] }</ThemedText>
-                            <View style={ styles.elements }>
-                                <ConfElement title={ languages['categories'] } onPress={ () => router.push('/categories/list') } />
-                                <ConfElement title={ languages['transactions'] } onPress={ () => router.push('/data/list') } />
-                                <ConfElement title={ languages['charts'] } onPress={ () => router.push('/data/charts') } />
                             </View>
                         </View>
                         

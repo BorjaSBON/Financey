@@ -1,4 +1,4 @@
-import { StyleSheet, View, Dimensions } from 'react-native';
+import { StyleSheet, View, Modal, Dimensions, KeyboardAvoidingView, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemeColors } from '@theme/colors';
@@ -37,30 +37,34 @@ export default function ModifyElement({ active=false, title='Modify element', ti
     const { height } = Dimensions.get('window');
 
     return (
-        <View style={[ 
-            styles.container,
-            active ? { display: 'flex' } : { display: 'none' },
-            { height: height + insets.top + insets.bottom, bottom: 0 }
-        ]}>
-            <View style={ styles.popup }>
-                <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
-                <ThemedInput value={ value } placeholder={ placeholder } type='text' onChange={ onChange } />
-                { error && <ThemedText weight='light' style={ styles.error }>{ error }</ThemedText> }
+        <Modal transparent={ true } visible={ active } animationType='fade' statusBarTranslucent navigationBarTranslucent>
+            <KeyboardAvoidingView style={ styles.keyboardAvoidingView } behavior={ Platform.OS === 'ios' ? 'padding' : 'height' } >
+                <View style={[ styles.container, { height: height + insets.top + insets.bottom }]}>
+                    <View style={ styles.popup }>
+                        <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
+                        <ThemedInput value={ value } placeholder={ placeholder } type='text' onChange={ onChange } />
+                        { error && <ThemedText weight='light' style={ styles.error }>{ error }</ThemedText> }
 
-                <View style={ styles.buttons }>
-                    <ThemedButton label={ titleButton in languages ? languages[titleButton as keyof typeof languages] : languages['name']} type='default' onPress={ modifyAction } />
-                    <ThemedButton label={ languages['cancel'] } type='default' onPress={ cancelAction } />
+                        <View style={ styles.buttons }>
+                            <ThemedButton label={ titleButton in languages ? languages[titleButton as keyof typeof languages] : languages['name']} type='default' onPress={ modifyAction } />
+                            <ThemedButton label={ languages['cancel'] } type='default' onPress={ cancelAction } />
+                        </View>
+                    </View>
                 </View>
-            </View>
-        </View>
+            </KeyboardAvoidingView>
+        </Modal>
     );
 }
 
 const createStyles = (colors: ThemeColors) =>
     StyleSheet.create({
+        keyboardAvoidingView: {
+            flex: 1,
+        },
+        
         container: {
-            position: 'absolute',
-            width: '100%',
+            flex: 1,
+            justifyContent: 'flex-end',
             backgroundColor: colors.popupBackground,
         },
 

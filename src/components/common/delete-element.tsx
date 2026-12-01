@@ -1,4 +1,4 @@
-import { StyleSheet, View, Dimensions } from 'react-native';
+import { StyleSheet, View, Modal, Dimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemeColors } from '@theme/colors';
@@ -34,20 +34,18 @@ export default function DeleteElement({ active=false, title='', titleButton='del
     const totalHeight = height + insets.top + insets.bottom;
 
     return (
-        <View style={[ 
-            styles.container,
-            active ? { display: 'flex' } : { display: 'none' },
-            { height: totalHeight, bottom: 0 }
-        ]}>
-            <View style={[ styles.popup, { bottom: isConfiguration ? 40 : 20 } ]}>
-                <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
+        <Modal transparent={ true } visible={ active } animationType='fade' statusBarTranslucent navigationBarTranslucent>
+            <View style={[ styles.container, { height: height + insets.top + insets.bottom }]}>
+                <View style={ styles.popup }>
+                    <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
 
-                <View style={ styles.buttons }>
-                    <ThemedButton label={ titleButton in languages ? languages[titleButton as keyof typeof languages] : languages['name']} type='delete' onPress={ deleteAction } />
-                    <ThemedButton label={ languages['cancel'] } type='default' onPress={ cancelAction } />
+                    <View style={ styles.buttons }>
+                        <ThemedButton label={ titleButton in languages ? languages[titleButton as keyof typeof languages] : languages['name']} type='delete' onPress={ deleteAction } />
+                        <ThemedButton label={ languages['cancel'] } type='default' onPress={ cancelAction } />
+                    </View>
                 </View>
             </View>
-        </View>
+        </Modal>
     );
 }
 
@@ -61,22 +59,23 @@ const createStyles = (colors: ThemeColors) =>
 
         popup: {
             position: 'absolute',
+            bottom: 35,
             display: 'flex',
             flexDirection: 'column',
-            rowGap: 20,
+            rowGap: 15,
             width: '100%',
             paddingTop: 25,
             paddingBottom: 35,
             marginBottom: -40,
-            paddingHorizontal: 30,
+            paddingHorizontal: 50,
             borderTopLeftRadius: 20,
             borderTopRightRadius: 20,
-            elevation: 10,
+            elevation: 2,
             backgroundColor: colors.backgroundSecondary,
             
             shadowColor: colors.popupShadow,
             shadowOffset: {
-                width: 5,
+                width: 0,
                 height: 5,
             },
             shadowOpacity: 0.2,

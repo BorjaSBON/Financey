@@ -121,6 +121,9 @@ const DataModify = () => {
         // Remove the transactions related to the category
         const count = await removeTransactionsByCategory(Number(id));
 
+        // Hide the popup
+        setDeleteElementPopup(false);
+
         // Remove the category
         await removeCategory(Number(id));
 
@@ -134,7 +137,7 @@ const DataModify = () => {
 
     // Check if the data is loaded
     if (loadingTransactions || loadingCategories) {
-        return <ActivityIndicator />;
+        return <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}><ActivityIndicator /></SafeAreaView>;
     }
     
     return (

@@ -21,7 +21,7 @@ function mapCategory(row: any): Category {
 export async function getAll(filters: CategoriesFilters={}): Promise<Category[]> {
     const db = await dbPromise;
 
-    const { orderBy = 'name', order = 'DESC', budget } = filters;
+    const { orderBy='name', order='ASC', budget } = filters;
 
     let query = `
         SELECT 

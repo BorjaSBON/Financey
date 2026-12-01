@@ -123,7 +123,7 @@ export function ConfCurrencySelect() {
             ]} 
         >
             <ThemedText style={ styles.title } weight="regular">{ languages['currency'] }</ThemedText>
-            <ThemedSelectInputMini data={ dataSelect } value={ currency } widthInput={ 40 } onSelect={ onSelect } />
+            <ThemedSelectInputMini data={ dataSelect } value={ currency } widthInput={ 43 } onSelect={ onSelect } />
         </Pressable> 
     );
 }

@@ -75,7 +75,7 @@ export const LanguageES = {
     amount: 'Cantidades',
     minMax: 'Mín a Máx',
     dates: 'Fechas',
-    startEnd: 'Incio a Final',
+    startEnd: 'Inicio a Final',
 
     all: 'Todos',
     dateNewer: 'Fecha (Nuevas a Antiguas)',
