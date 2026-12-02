@@ -38,7 +38,7 @@ export default function ModifyElement({ active=false, title='Modify element', ti
 
     return (
         <Modal transparent={ true } visible={ active } animationType='fade' statusBarTranslucent navigationBarTranslucent>
-            <KeyboardAvoidingView style={ styles.keyboardAvoidingView } behavior={ Platform.OS === 'ios' ? 'padding' : 'height' } >
+            <KeyboardAvoidingView style={{ flex: 1 }} behavior={ Platform.OS === 'ios' ? 'padding' : 'height' } >
                 <View style={[ styles.container, { height: height + insets.top + insets.bottom }]}>
                     <View style={ styles.popup }>
                         <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
@@ -57,11 +57,7 @@ export default function ModifyElement({ active=false, title='Modify element', ti
 }
 
 const createStyles = (colors: ThemeColors) =>
-    StyleSheet.create({
-        keyboardAvoidingView: {
-            flex: 1,
-        },
-        
+    StyleSheet.create({        
         container: {
             flex: 1,
             justifyContent: 'flex-end',

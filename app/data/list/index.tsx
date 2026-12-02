@@ -80,8 +80,10 @@ const DataList = () => {
     let categories_selected = categories;
     if (type != '') categories_selected = categories.filter(item => item.type === (type == 'expense' ? 'expense' : 'income'));
     let dropDownListCategory = categories_selected.map((item) => {
+        const typeLabel = item.type === 'expense' ? languages['expenses_letter'] : languages['incomes_letter'];
+        
         return {
-            label: item.name,
+            label: `${typeLabel} - ${item.name}`,
             value: String(item.id),
         };
     });

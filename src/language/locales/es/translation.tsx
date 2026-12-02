@@ -2,8 +2,10 @@ export const LanguageES = {
     // GENERAL
     expense: 'Gastos',
     expenses: 'Gastos',
+    expenses_letter: 'G',
     income: 'Ingresos',
     incomes: 'Ingresos',
+    incomes_letter: 'I',
     balance: 'Balance',
     budget: 'Presupuesto',
 

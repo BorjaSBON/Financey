@@ -35,13 +35,15 @@ export default function DeleteElement({ active=false, title='', titleButton='del
 
     return (
         <Modal transparent={ true } visible={ active } animationType='fade' statusBarTranslucent navigationBarTranslucent>
-            <View style={[ styles.container, { height: height + insets.top + insets.bottom }]}>
-                <View style={ styles.popup }>
-                    <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
+            <View style={{ flex: 1 }}>
+                <View style={[ styles.container, { height: height + insets.top + insets.bottom }]}>
+                    <View style={ styles.popup }>
+                        <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
 
-                    <View style={ styles.buttons }>
-                        <ThemedButton label={ titleButton in languages ? languages[titleButton as keyof typeof languages] : languages['name']} type='delete' onPress={ deleteAction } />
-                        <ThemedButton label={ languages['cancel'] } type='default' onPress={ cancelAction } />
+                        <View style={ styles.buttons }>
+                            <ThemedButton label={ titleButton in languages ? languages[titleButton as keyof typeof languages] : languages['name']} type='delete' onPress={ deleteAction } />
+                            <ThemedButton label={ languages['cancel'] } type='default' onPress={ cancelAction } />
+                        </View>
                     </View>
                 </View>
             </View>
@@ -52,8 +54,8 @@ export default function DeleteElement({ active=false, title='', titleButton='del
 const createStyles = (colors: ThemeColors) =>
     StyleSheet.create({
         container: {
-            position: 'absolute',
-            width: '100%',
+            flex: 1,
+            justifyContent: 'flex-end',
             backgroundColor: colors.popupBackground,
         },
 
