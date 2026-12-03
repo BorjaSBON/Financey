@@ -217,7 +217,7 @@ const DataList = () => {
                         </View>
                     </View>
                     :
-                    <ScrollView>
+                    <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
                         <View style={ styles.sections }>
                             <View style={ styles.section }>
                                 <ThemedText style={ styles.title } weight='medium'>{ languages['transactions'] }</ThemedText>

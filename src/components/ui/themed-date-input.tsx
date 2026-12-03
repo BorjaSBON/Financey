@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 
 import { ThemeColors } from '@theme/colors';
 import { useTheme } from '@theme/useTheme';
@@ -27,8 +27,10 @@ export function ThemedDateInput({ value, minimumDate, onChange }: DateInputProps
     const [open, setOpen] = useState(false);
     const formattedDate = value ? value.toLocaleDateString('en-GB') : 'DD/MM/YYYY';
 
-    const handleChange = (_: any, selectedDate?: Date,) => {
+    const handleChange = (event: DateTimePickerEvent, selectedDate?: Date,) => {
         setOpen(false);
+
+        if (event.type === 'dismissed') return;
 
         if (selectedDate) {
             onChange(selectedDate);
@@ -49,7 +51,7 @@ export function ThemedDateInput({ value, minimumDate, onChange }: DateInputProps
                     value={ value ?? new Date() }
                     mode="date"
                     display={ Platform.OS === 'android' ? 'calendar' : 'spinner' }
-                    onValueChange={ handleChange }
+                    onChange={ handleChange }
                     minimumDate={ minimumDate ? minimumDate : new Date(0,0,0) }
                 />
             )}

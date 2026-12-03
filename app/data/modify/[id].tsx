@@ -1,5 +1,5 @@
 import { useCallback, useState, useEffect } from 'react';
-import { StyleSheet, View, TextInput, ActivityIndicator } from 'react-native';
+import { StyleSheet, View, TextInput, ScrollView, ActivityIndicator } from 'react-native';
 import { useFocusEffect, router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -178,7 +178,7 @@ const DataModify = () => {
     return (
         <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
             <View style={{ height: '100%', width: '100%' }}>
-                <View style={ styles.container }>
+                <ScrollView style={ styles.container } keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
                     <View>
                         <TypeButtons expenseActive={ expenseActive } expenseOnPress={ () => { setExpenseActive(true); } } incomeOnPress={ () => { setExpenseActive(false); } } />
 
@@ -209,7 +209,7 @@ const DataModify = () => {
                             <ThemedButton label={ languages['cancel'] } type='default' onPress={ () => { router.back() } }/>
                         </View>
                     </View>
-                </View>
+                </ScrollView>
 
                 <DeleteElement active={ deleteElementPopup } title={ languages['deleteTransactionText'] } titleButton='delete' isConfiguration={ false } deleteAction={ deleteTransactionAction } cancelAction={ activeDeleteElementPopup } />
             </View>

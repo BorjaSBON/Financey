@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { StyleSheet, View, TextInput, ActivityIndicator } from 'react-native';
+import { StyleSheet, View, TextInput, ActivityIndicator, ScrollView } from 'react-native';
 import { useFocusEffect, router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -181,7 +181,7 @@ const DataAdd = () => {
 
     return (
         <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-            <View style={ styles.container }>
+            <ScrollView style={ styles.container } keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
                 <TypeButtons expenseActive={ expenseActive } expenseOnPress={() => { setExpenseActive(true); }} incomeOnPress={() => { setExpenseActive(false); }} />
 
                 <View style={ styles.amountInput }>
@@ -211,7 +211,7 @@ const DataAdd = () => {
                 <View style={ styles.add }>
                     <ThemedButton label={ languages['add'] } type='default' onPress={ addTransaction } />
                 </View>
-            </View>
+            </ScrollView>
         </SafeAreaView>
     );
 };
@@ -222,9 +222,9 @@ const createStyles = (colors: ThemeColors) =>
     StyleSheet.create({
         container: {
             flex: 1,
-            top: Values.topHeader,
             width: '100%',
             paddingBottom: Values.paddingBottom,
+            paddingTop: Values.topHeader,
         },
 
         amountInput: {

@@ -50,7 +50,7 @@ export function AccountElement({ username, last_action_date, active, onPress }: 
 
     // Data
     const activeText = active === 1 ? <ThemedText style={ styles.active } weight='light'>({ languages['active'] })</ThemedText> : '';
-    const dateFormatted = new Date(last_action_date).toLocaleDateString(languages['dateFormat']);
+    const dateFormatted = new Date(last_action_date).toLocaleDateString(languages['dateFormat'], { day: '2-digit', month: '2-digit', year: 'numeric' });
 
     return (
         <Pressable 

@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { View, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { Stack, SplashScreen } from 'expo-router';
+import { SplashScreen } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import Transition, { type ScreenTransitionConfig, } from 'react-native-screen-transitions';
@@ -124,7 +124,7 @@ const RootLayout = () => {
 			<ThemeProvider>
 				<CurrencyProvider>
 					<LanguageProvider>
-						<RootLayoutContent />
+                        <RootLayoutContent />
 					</LanguageProvider>
 				</CurrencyProvider>
 			</ThemeProvider>

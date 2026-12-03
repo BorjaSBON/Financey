@@ -1,5 +1,5 @@
-import { useEffect, useState, useCallback } from 'react';
-import { StyleSheet, View, FlatList, ActivityIndicator, BackHandler } from 'react-native';
+import { useState, useCallback } from 'react';
+import { StyleSheet, View, FlatList, ActivityIndicator, BackHandler, Keyboard } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -48,6 +48,9 @@ const LoginScreen = () => {
     
     // Validate username and create account
     const validateUsername = async () => {
+        // Disable the keyboard
+        Keyboard.dismiss();
+        
         // Check if the username if filled
         if (username !== '') {
             setError(null);
@@ -83,12 +86,7 @@ const LoginScreen = () => {
             <View style={ styles.container }>
                 <View style={ styles.presentation }>
                     <ThemedText weight='semiBold' style={ styles.title }>Financey</ThemedText>
-
-                    <View style={ styles.image }>
-                        <AppIcon size={ 75 }/>
-                    </View>
-                    
-
+                    <View style={ styles.image }><AppIcon size={ 75 }/></View>
                     <ThemedText weight='regular' style={ styles.description }>{ languages['quesionWelcome'] }</ThemedText>
                 </View>
 
@@ -104,6 +102,8 @@ const LoginScreen = () => {
                 <View style={[ styles.accounts, { height: Math.min(profiles.length * 50, 175)} ]}>
                     <FlatList
                         data={ profiles }
+                        keyboardShouldPersistTaps="handled"
+                        keyboardDismissMode="on-drag"
                         keyExtractor={ (profile) => profile.id.toString() }
                         renderItem={({ item }) => <AccountElement username={ item?.username || 'Username' } last_action_date={ item?.last_action_date || 'DD/MM/YYYY' } active={ item?.active || 0 } onPress={ async () => {
                             await loginById(item.id);

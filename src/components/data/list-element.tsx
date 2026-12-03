@@ -53,7 +53,7 @@ export function TransactionElement({ type, category, concept=null, value, date, 
     }
 
     // Get the formatted date
-    const dateFormatted = new Date(date).toLocaleDateString(languages['dateFormat']);
+    const dateFormatted = new Date(date).toLocaleDateString(languages['dateFormat'], { day: '2-digit', month: '2-digit', year: 'numeric' });
 
     // Color of the money depending on the type of data
     const valueColor = type=='income' ? styles.positive : styles.negative;
