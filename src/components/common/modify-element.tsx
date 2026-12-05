@@ -1,4 +1,4 @@
-import { StyleSheet, View, Modal, Dimensions, KeyboardAvoidingView, Platform } from 'react-native';
+import { StyleSheet, View, Modal, Dimensions, KeyboardAvoidingView, Platform, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemeColors } from '@theme/colors';
@@ -40,6 +40,8 @@ export default function ModifyElement({ active=false, title='Modify element', ti
         <Modal transparent={ true } visible={ active } animationType='fade' statusBarTranslucent navigationBarTranslucent>
             <KeyboardAvoidingView style={{ flex: 1 }} behavior={ Platform.OS === 'ios' ? 'padding' : 'height' } >
                 <View style={[ styles.container, { height: height + insets.top + insets.bottom }]}>
+                    <Pressable style={ styles.pressable } onPress={ () => { cancelAction && cancelAction(); } } />
+                    
                     <View style={ styles.popup }>
                         <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
                         <ThemedInput value={ value } placeholder={ placeholder } type='text' onChange={ onChange } />
@@ -105,6 +107,12 @@ const createStyles = (colors: ThemeColors) =>
             textAlign: 'center',
             fontSize: 12,
             color: colors.negative,
+        },
+
+        pressable: {
+            position: 'absolute',
+            width: '100%',
+            height: '100%',
         },
     }
 );

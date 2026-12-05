@@ -1,4 +1,4 @@
-import { StyleSheet, View, Modal, Dimensions } from 'react-native';
+import { StyleSheet, View, Modal, Dimensions, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemeColors } from '@theme/colors';
@@ -31,19 +31,18 @@ export default function DeleteElement({ active=false, title='', titleButton='del
     // Safe area
     const insets = useSafeAreaInsets();
     const { height } = Dimensions.get('window');
-    const totalHeight = height + insets.top + insets.bottom;
 
     return (
         <Modal transparent={ true } visible={ active } animationType='fade' statusBarTranslucent navigationBarTranslucent>
-            <View style={{ flex: 1 }}>
-                <View style={[ styles.container, { height: height + insets.top + insets.bottom }]}>
-                    <View style={ styles.popup }>
-                        <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
+            <View style={[ styles.container, { height: height + insets.top + insets.bottom }]}>
+                <Pressable style={ styles.pressable } onPress={ () => { cancelAction && cancelAction(); } } />
+                
+                <View style={ styles.popup }>
+                    <ThemedText style={ styles.message } weight='regular'>{ title }</ThemedText>
 
-                        <View style={ styles.buttons }>
-                            <ThemedButton label={ titleButton in languages ? languages[titleButton as keyof typeof languages] : languages['name']} type='delete' onPress={ deleteAction } />
-                            <ThemedButton label={ languages['cancel'] } type='default' onPress={ cancelAction } />
-                        </View>
+                    <View style={ styles.buttons }>
+                        <ThemedButton label={ titleButton in languages ? languages[titleButton as keyof typeof languages] : languages['name']} type='delete' onPress={ deleteAction } />
+                        <ThemedButton label={ languages['cancel'] } type='default' onPress={ cancelAction } />
                     </View>
                 </View>
             </View>
@@ -94,6 +93,12 @@ const createStyles = (colors: ThemeColors) =>
             flexDirection: 'column',
             rowGap: 10,
             marginHorizontal: 'auto',
+        },
+
+        pressable: {
+            position: 'absolute',
+            width: '100%',
+            height: '100%',
         },
     }
 );

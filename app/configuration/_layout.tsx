@@ -31,9 +31,9 @@ const ConfigurationLayout = () => {
                 return languages['changeAccount'];
             case '/configuration/application':
                 return languages['informationApp'];
-            case '/configuration/data/import_data':
+            case '/configuration/data/import':
                 return languages['importData'];
-            case '/configuration/data/export_data':
+            case '/configuration/data/export':
                 return languages['exportData'];
             default:
                 return languages['configuration'];

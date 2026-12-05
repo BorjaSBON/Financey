@@ -133,8 +133,8 @@ const ConfigurationScreen = () => {
                             <ThemedText style={ styles.title } weight='medium'>{ languages['data'] }</ThemedText>
                             <View style={ styles.elements }>
                                 <ConfCurrencySelect />
-                                <ConfElement title={ languages['importData'] } onPress={ () => router.push({pathname: '/future', params: { information01: languages['futureImportInfo1'], information02: languages['futureImportInfo2'] }}) } />
-                                <ConfElement title={ languages['exportData'] } onPress={ () => router.push({pathname: '/future', params: { information01: languages['futureExportInfo'] }}) } />
+                                <ConfElement title={ languages['importData'] } onPress={ () => router.push({ pathname: '/future', params: { information01: languages['futureImportInfo1'], information02: languages['futureImportInfo2'] }}) } />
+                                <ConfElement title={ languages['exportData'] } onPress={ () => router.push('/configuration/data/export') } />
                             </View>
                         </View>
                         

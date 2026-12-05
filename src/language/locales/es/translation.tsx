@@ -88,6 +88,7 @@ export const LanguageES = {
     // Add and Modify
     frequency: 'Periocidad',
     no: 'No',
+    yes: 'Sí',
     daily: 'Diario',
     weekly: 'Semanal',
     monthly: 'Mensual',
@@ -193,12 +194,17 @@ export const LanguageES = {
     securityText: 'Ningún tercero puede consultar ni procesar los datos recopilados y no existe intención alguna de extraer los datos para su análisis.',
     repository: 'Repositorio',
 
+    // EXPORT DATA
+    extension: 'Extensión',
+    fileName: 'Nombre del archivo',
+    customDates: 'Fechas personalizadas',
+    export: 'Exportar',
+
     // FUTURE
     futureTitle: 'En construcción',
     futureInformation: 'Esta funcionalidad llegará próximamente',
     futureImportInfo1: 'Permitirá la importación de datos externos',
     futureImportInfo2: 'Tendrá soporte con archivos de bancos',
-    futureExportInfo: 'Permitirá exportar los datos almacenados',
     goBack: 'Volver',
 
     // CALENDAR

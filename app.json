@@ -3,7 +3,7 @@
     "name": "Financey",
     "slug": "financey",
     "scheme": "financey",
-    "version": "1.1.6",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/app_icon.png",
     "extra": {
@@ -52,7 +52,8 @@
           "color": "#1C2C52"
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-sharing"
     ]
   }
 }
