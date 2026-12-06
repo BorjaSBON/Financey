@@ -200,9 +200,7 @@ const DataList = () => {
                                         data={ orderBy == 'date' ? addMonthHeaders(transactions) : transactions }
                                         keyExtractor={ (item) => item.id.toString() }
                                         renderItem={({ item }) => {
-                                            if (item.type === 'header') {
-                                                return (<TransactionHeader title={ item.title } />);
-                                            }
+                                            if (item.type === 'header') return (<TransactionHeader title={ item.title } />);
 
                                             return (<TransactionElement type={ item.type } category={ item.categoryName } concept={ item.concept } value={ item.amount } date={ item.date } onPress={ () =>
                                                 router.push({

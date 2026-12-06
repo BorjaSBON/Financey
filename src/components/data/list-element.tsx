@@ -112,7 +112,7 @@ export function TransactionHeader({ title }: TransactionHeaderProp) {
     return (
         <View style={ styles.headerElement }>
             <View style={ styles.divider } />
-            <ThemedText style={ styles.header } weight='medium'>{ title }</ThemedText>
+            <ThemedText style={ styles.header } weight='medium'>{ title.replace(' de ', ' ') }</ThemedText>
             <View style={ styles.divider } />
         </View>
     );

@@ -44,12 +44,12 @@ export function ConfThemeSelect() {
             ]}
         >
             <ThemedText style={styles.title} weight='regular'>{ languages['theme'] }</ThemedText>
-            <ThemedSelectInputMini data={ dataSelect } value={ valueSelect } onSelect={ onSelect }/>
+            <ThemedSelectInputMini data={ dataSelect } value={ valueSelect } widthInput={ 80 } onSelect={ onSelect }/>
         </Pressable>
     );
 }
 
-type LanguageCode = 'en' | 'es';
+type LanguageCode = 'en' | 'es' | 'pt' | 'it' | 'fr';
 type LanguageSelectItem = {
     label: string;
     value: LanguageCode;
@@ -65,6 +65,9 @@ export function ConfLanguageSelect() {
     const dataSelect: LanguageSelectItem[] = [ 
         { label: 'EN', value: 'en' },
         { label: 'ES', value: 'es' },
+        { label: 'PT', value: 'pt' },
+        { label: 'IT', value: 'it' },
+        { label: 'FR', value: 'fr' },
     ];
 
     const onSelect = (item: LanguageSelectItem) => { 

@@ -17,7 +17,7 @@ export const LanguageES = {
     modify: 'Modificar',
     change: 'Cambiar',
     delete: 'Eliminar',
-    reset: 'Resetear',
+    reset: 'Reiniciar',
     cancel: 'Cancelar',
     enter: 'Entrar',
     filterAction: 'Filtrar',
@@ -139,8 +139,8 @@ export const LanguageES = {
     // App
     app: 'Aplicación',
     informationApp: 'Información de la aplicación',
-    resetApp: 'Resetear aplicación',
-    resetAppTitle: '¿Estás seguro que quieres resetear la aplicación? Toda la información se perderá permanentemente',
+    resetApp: 'Reiniciar aplicación',
+    resetAppTitle: '¿Estás seguro que quieres reiniciar la aplicación? Toda la información se perderá permanentemente',
 
     // ACCOUNT
     // Profile

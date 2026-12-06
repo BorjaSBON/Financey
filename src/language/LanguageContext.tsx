@@ -17,6 +17,8 @@ interface LanguageContextType {
     setLanguagePreference: (preference: LanguagePreference) => Promise<void>;
 }
 
+const supportedLanguages: LanguageName[] = ['es', 'en', 'fr', 'pt', 'it'];
+
 export const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode; }) {
@@ -33,13 +35,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode; }) {
     const loadLanguagePreference = async () => {
         try {
             const savedLanguage = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
-
-            if ( 
-                savedLanguage === 'es' || 
-                savedLanguage === 'en'
-            ) {
-                setLanguagePreferenceState(savedLanguage);
-            }
+            if (supportedLanguages.includes(savedLanguage as LanguageName)) setLanguagePreferenceState(savedLanguage as LanguageName);
         } catch (error) {
             console.error('Error loading language preference:', error);
         } finally {
@@ -57,7 +53,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode; }) {
         }
     };
 
-    const resolvedLanguage: LanguageName = (languagePreference === 'es' || languagePreference === 'en') ? languagePreference : (systemLanguage === 'es') ? 'es' : 'en';
+    const resolvedLanguage: LanguageName =
+        supportedLanguages.includes(languagePreference as LanguageName)
+            ? languagePreference as LanguageName
+            : supportedLanguages.includes(systemLanguage as LanguageName)
+                ? systemLanguage as LanguageName
+                : 'en';
 
     const languages = useMemo(() => Languages[resolvedLanguage],[resolvedLanguage]);
 
