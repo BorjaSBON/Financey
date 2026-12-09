@@ -81,6 +81,7 @@ const createStyles = (colors: ThemeColors) =>
         text: {
             fontSize: 12,
             color: colors.inputFont,
+            letterSpacing: 0,
         },
 
         placeholder: {

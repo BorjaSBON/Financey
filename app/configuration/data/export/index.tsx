@@ -32,6 +32,9 @@ const ExportData = () => {
     const { getCategories } = useCategories();
     const { getTransactions } = useTransactions();
 
+    // Error
+    const [error, setError] = useState<String | null>(null);
+
     // Form data
     const [extension, setExtension] = useState('json');
     const [fileName, setFileName] = useState('');
@@ -61,6 +64,13 @@ const ExportData = () => {
         if (customDates === 'true') {
             if (dateMin) parameters.dateMin = dateMin.toISOString();
             if (dateMax) parameters.dateMax = dateMax.toISOString();
+
+            if (dateMin && dateMax) {
+                if (dateMin > dateMax) {
+                    setError(languages['errorDates']);
+                    return;
+                }
+            }
         }
 
         // Collect the data
@@ -124,6 +134,9 @@ const ExportData = () => {
                         </View>
                     }
 
+                    
+                    { error && <ThemedText weight='light' style={ styles.error }>{ error }</ThemedText> }
+
                     <View style={ styles.export }>
                         <ThemedButton label={ languages['export'] } type='default' onPress={ exportData } />
                     </View>
@@ -174,6 +187,13 @@ const createStyles = (colors: ThemeColors) =>
         export: {
             marginTop: 10,
             marginHorizontal: 'auto',
+        },
+        
+        error: {
+            textAlign: 'center',
+            fontSize: 12,
+            marginTop: 5,
+            color: colors.negative,
         },
     }
 );

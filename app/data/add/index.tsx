@@ -184,17 +184,22 @@ const DataAdd = () => {
             <ScrollView style={ styles.container } keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
                 <TypeButtons expenseActive={ expenseActive } expenseOnPress={() => { setExpenseActive(true); }} incomeOnPress={() => { setExpenseActive(false); }} />
 
-                <View style={ styles.amountInput }>
-                    <TextInput
-                        style={ styles.amountValue }
-                        value={ amount }
-                        placeholder='0000.00'
-                        onChangeText={ setAmount }
-                        inputMode='decimal'
-                        autoComplete='off'
-                        placeholderTextColor={ colors.fontSecondary }
-                    />
-                    <ThemedText style={ styles.amountUnit } weight='regular'>{ currencyInfo.symbol }</ThemedText>
+                <View style={ styles.amountInput}>
+                    <View>
+                        <TextInput
+                            style={ styles.amountValue }
+                            value={ amount }
+                            placeholder="0000.00"
+                            onChangeText={ setAmount }
+                            inputMode="decimal"
+                            autoComplete="off"
+                            placeholderTextColor={ colors.fontSecondary }
+                            underlineColorAndroid="transparent"
+                        />
+                        <View style={ styles.amountUnderline } />
+                    </View>
+
+                    <ThemedText style={styles.amountUnit} weight="regular"> { currencyInfo.symbol }</ThemedText>
                 </View>
 
                 <View style={ styles.inputs }>
@@ -232,20 +237,31 @@ const createStyles = (colors: ThemeColors) =>
             flexDirection: 'row',
             columnGap: 0,
             marginHorizontal: 'auto',
-            marginTop: 10,
+            marginTop: 20,
+            marginBottom: 0,
+            alignItems: 'baseline',
         },
 
         amountValue: {
-            fontSize: 28,
+            fontSize: 34,
             color: colors.fontPrimary,
             fontFamily: 'MontserratMedium',
             includeFontPadding: false,
+            paddingVertical: 0,
+            paddingHorizontal: 0,
         },
 
         amountUnit: {
-            fontSize: 16,
+            fontSize: 20,
             marginVertical: 'auto',
             marginBottom: 14,
+        },
+
+        amountUnderline: {
+            height: 1,
+            marginHorizontal: 3,
+            backgroundColor: colors.fontSecondary,
+            marginTop: -2,
         },
 
         inputs: {

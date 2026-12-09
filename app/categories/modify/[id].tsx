@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { StyleSheet, View, ScrollView, ActivityIndicator } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { usePreventRemove, router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Values } from '@constants/values';
@@ -8,6 +8,7 @@ import { Values } from '@constants/values';
 import { ThemeColors } from '@theme/colors';
 import { useTheme } from '@theme/useTheme';
 import { useLanguage } from '@language/useLanguage';
+import { useCurrency } from '@currency/useCurrency';
 
 import { ThemedText } from '@ui/themed-text';
 import { ThemedButton } from '@ui/themed-button';
@@ -15,6 +16,7 @@ import { ThemedButton } from '@ui/themed-button';
 import Input from '@components/common/input';
 import TypeButtons from '@components/data/type-buttons';
 import DeleteElement from '@components/common/delete-element';
+import InformationElement from '@components/configuration/information-element';
 
 import { useTransactions } from '@/src/hooks/useTransactions';
 import { useCategories } from '@/src/hooks/useCategories';
@@ -28,12 +30,15 @@ const DataModify = () => {
     // Traductions
     const { languages } = useLanguage();
     
+    // Currency
+    const { currencyInfo } = useCurrency();
+    
     // Database
     const { removeTransactionsByCategory, loadingTransactions } = useTransactions();
     const { category, getCategory, modifyCategory, removeCategory, loadingCategories } = useCategories();
     const { modifyProfileLastAction, modifyProfileDataDeleted } = useProfiles();
 
-    // ID of the element
+    // Load the category
     const { id } = useLocalSearchParams<{ id: string }>();
 
     useEffect(() => {
@@ -43,6 +48,19 @@ const DataModify = () => {
 
         loadCategory();
     }, [id]);
+
+    // Page control
+    const [displayModifyData, setDisplayModifyData] = useState(false);
+
+    // Change the router previous page when modifying
+    usePreventRemove(displayModifyData, () => {
+        setDisplayModifyData(false);
+    });
+
+    // Function to transform the values in readable text
+    function ReadableNumber(value: number) {
+        return (value / 100).toLocaleString('de-DE').replace(',', '\'');
+    }
 
     // Active type
     const [expenseActive, setExpenseActive] = useState(true);
@@ -55,9 +73,6 @@ const DataModify = () => {
 
     // Delete popup
     const [deleteElementPopup, setDeleteElementPopup] = useState(false);
-    const activeDeleteElementPopup = () => {
-        setDeleteElementPopup(prev => !prev);
-    }
 
     // Error
     const [error, setError] = useState<String | null>(null);
@@ -75,7 +90,8 @@ const DataModify = () => {
         setExpenseActive(category.type === 'expense');
 
         if (budget) setBudget(String(budget / 100));
-    }, [category]);
+        else setBudget('');
+    }, [category, displayModifyData]);
 
     // MODIFY CATEGORY ACTION
     async function modidyCategoryAction() {
@@ -113,6 +129,7 @@ const DataModify = () => {
         await modifyProfileLastAction({ lastAction: 'modifyCategory' });
 
         // Return to the prevous page
+        setDisplayModifyData(false);
         router.back();
     };
 
@@ -132,6 +149,7 @@ const DataModify = () => {
         await modifyProfileLastAction({ lastAction: 'deleteCategory' });
 
         // Return to the prevous page
+        setDisplayModifyData(false);
         router.back();
     }
 
@@ -143,23 +161,46 @@ const DataModify = () => {
     return (
         <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
             <ScrollView style={ styles.container } keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
-                <TypeButtons expenseActive={ expenseActive } expenseOnPress={ () => setExpenseActive(true) } incomeOnPress={ () => setExpenseActive(false) } />
+                { displayModifyData == false ?
+                    <View style={ styles.sections }>
+                        <TypeButtons expenseActive={ expenseActive } />
 
-                <View style={ styles.inputs }>
-                    <Input name={ languages['name'] } type='text' placeholder={ languages['categoryPlaceholder'] } value={ name } onChangeText={ setName } />
-                    { expenseActive && <Input name={ languages['budget'] } type='numeric' placeholder='0000.00' value={ budget } onChangeText={ setBudget } optional={ true } /> }
-                </View>
+                        <View style={ styles.section }>
+                            <ThemedText style={ styles.title } weight='medium'>{ languages['data'] }</ThemedText>
+                            <View style={ styles.elements }>
+                                <InformationElement title={ languages['name'] } data={ category?.name ?? '' } />
+                                { budget && 
+                                    <InformationElement title={ languages['budget'] } data={ ReadableNumber(category?.budget ?? 0) + ' ' + currencyInfo.symbol } />
+                                }
+                            </View>
+                        </View>
 
-                { error && <ThemedText weight='light' style={ styles.error }>{ error }</ThemedText> }
+                        <View style={[ styles.buttons, { marginTop: 20 } ]}>
+                            <ThemedButton label={ languages['delete'] } type='delete' onPress={ () => setDeleteElementPopup(true) } />
+                            <ThemedButton label={ languages['modify'] } type='default' onPress={ () => setDisplayModifyData(true) }/>
+                            <ThemedButton label={ languages['goBack'] } type='default' onPress={ () => { router.back() } }/>
+                        </View>
+                    </View>:
+                    <View>
+                        <TypeButtons expenseActive={ expenseActive } expenseOnPress={ () => setExpenseActive(true) } incomeOnPress={ () => setExpenseActive(false) } />
 
-                <View style={ styles.buttons }>
-                    <ThemedButton label={ languages['delete'] } type='delete' onPress={ activeDeleteElementPopup } />
-                    <ThemedButton label={ languages['modify'] } type='default' onPress={ modidyCategoryAction }/>
-                    <ThemedButton label={ languages['cancel'] } type='default' onPress={ () => { router.back() } }/>
-                </View>
+                        <View style={ styles.inputs }>
+                            <Input name={ languages['name'] } type='text' placeholder={ languages['categoryPlaceholder'] } value={ name } onChangeText={ setName } />
+                            { expenseActive && <Input name={ languages['budget'] } type='numeric' placeholder='0000.00' value={ budget } onChangeText={ setBudget } optional={ true } /> }
+                        </View>
+
+                        { error && <ThemedText weight='light' style={ styles.error }>{ error }</ThemedText> }
+
+                        <View style={ styles.buttons }>
+                            <ThemedButton label={ languages['delete'] } type='delete' onPress={ () => setDeleteElementPopup(true) } />
+                            <ThemedButton label={ languages['save'] } type='default' onPress={ modidyCategoryAction }/>
+                            <ThemedButton label={ languages['cancel'] } type='default' onPress={ () => { router.back() } }/>
+                        </View>
+                    </View>
+                }
             </ScrollView>
 
-            <DeleteElement active={ deleteElementPopup } title={ languages['deleteCategoryTitle'] } titleButton='delete' deleteAction={ deleteCategoryAction } cancelAction={ activeDeleteElementPopup } />
+            <DeleteElement active={ deleteElementPopup } title={ languages['deleteCategoryTitle'] } titleButton='delete' deleteAction={ deleteCategoryAction } cancelAction={ () => setDeleteElementPopup(false) } />
         </SafeAreaView>
     );
 };
@@ -204,6 +245,29 @@ const createStyles = (colors: ThemeColors) =>
             fontSize: 12,
             marginTop: 5,
             color: colors.negative,
+        },
+
+        sections: {
+            display: 'flex',
+            flexDirection: 'column',
+            rowGap: 15,
+            paddingHorizontal: Values.paddingApp,
+        },
+
+        section: {
+            display: 'flex',
+            flexDirection: 'column',
+            rowGap: Values.rowGapSection,
+        },
+
+        title: {
+            fontSize: 13,
+        },
+
+        elements: {
+            backgroundColor: colors.backgroundSecondary,
+            borderRadius: 10,
+            overflow: 'hidden',
         },
     }
 );

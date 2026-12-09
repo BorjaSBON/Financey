@@ -21,6 +21,7 @@ export const LanguageEN = {
     cancel: 'Cancel',
     enter: 'Enter',
     filterAction: 'Filter',
+    save: 'Save',
 
     concept: 'Concept',
 
