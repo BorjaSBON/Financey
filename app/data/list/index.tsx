@@ -17,6 +17,7 @@ import { ThemedButton } from '@ui/themed-button';
 
 import BalanceResume from '@components/data/balance-resume';
 import { TransactionElement, NewTransaction, TransactionHeader, FilterTransactions, DisplayTransactions } from '@components/data/list-element';
+import { EmptyElement } from '@components/common/empty-element';
 
 import { useTransactions } from '@/src/hooks/useTransactions';
 import { TransactionFilters } from '@/src/types/transaction';
@@ -194,22 +195,24 @@ const DataList = () => {
                         <View style={[ styles.section, styles.transactionsSection ]}>
                             <ThemedText style={ styles.title } weight='medium'>{ languages['transactions'] }</ThemedText>
                             <View style={ styles.elementsScroll }>
-                                {   loadingTransactions ? 
+                                { loadingTransactions ? 
                                     <ActivityIndicator/> :
-                                    <FlatList
-                                        data={ orderBy == 'date' ? addMonthHeaders(transactions) : transactions }
-                                        keyExtractor={ (item) => item.id.toString() }
-                                        renderItem={({ item }) => {
-                                            if (item.type === 'header') return (<TransactionHeader title={ item.title } />);
+                                    transactions && transactions.length > 0 ?
+                                        <FlatList
+                                            data={ orderBy == 'date' ? addMonthHeaders(transactions) : transactions }
+                                            keyExtractor={ (item) => item.id.toString() }
+                                            renderItem={({ item }) => {
+                                                if (item.type === 'header') return (<TransactionHeader title={ item.title } />);
 
-                                            return (<TransactionElement type={ item.type } category={ item.categoryName } concept={ item.concept } value={ item.amount } date={ item.date } onPress={ () =>
-                                                router.push({
-                                                    pathname: '/data/modify/[id]',
-                                                    params: { id: item.id.toString() },
-                                                })
-                                            } />);
-                                        }}
-                                    />
+                                                return (<TransactionElement type={ item.type } category={ item.categoryName } concept={ item.concept } value={ item.amount } date={ item.date } onPress={ () =>
+                                                    router.push({
+                                                        pathname: '/data/modify/[id]',
+                                                        params: { id: item.id.toString() },
+                                                    })
+                                                } />);
+                                            }}
+                                        />:
+                                        <EmptyElement title={ languages['noTransactionsFounded'] } />
                                 }
                             </View>
                         </View>

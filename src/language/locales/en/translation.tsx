@@ -55,6 +55,7 @@ export const LanguageEN = {
     categoryPlaceholder: 'Category name',
     errorCreateCategory: 'Error creating category',
     deleteCategoryTitle: 'Are you sure you want to delete the element? All the related transactions will be lost',
+    noCategoriesFounded: 'No categories founded',
 
     // Filters
     nameHigher: 'Name (A to Z)',
@@ -70,6 +71,7 @@ export const LanguageEN = {
     displayTransactions: 'Display transactions',
     filter: 'Filters',
     newTransaction: 'New transaction',
+    noTransactionsFounded: 'No transactions founded',
 
     // Filters
     orderBy: 'Order by',

@@ -194,11 +194,6 @@ const createStyles = (colors: ThemeColors) =>
             paddingHorizontal: Values.paddingElement,
         },
 
-        letter: {
-            margin: 'auto',
-            fontSize: 14,
-        },
-
         title: {
             fontSize: 14,
         },

@@ -21,6 +21,7 @@ export const LanguageFR = {
     cancel: 'Annuler',
     enter: 'Entrer',
     filterAction: 'Filtrer',
+    save: 'Enregistrer',
 
     concept: 'Intitulé',
 
@@ -54,6 +55,7 @@ export const LanguageFR = {
     categoryPlaceholder: 'Nom de la catégorie',
     errorCreateCategory: 'Erreur lors de la création de la catégorie',
     deleteCategoryTitle: 'Êtes-vous sûr de vouloir supprimer cette catégorie? Toutes les transactions associées seront perdues',
+    noCategoriesFounded: 'Aucune catégorie n\'a été trouvée',
 
     // Filters
     nameHigher: 'Nom (A à Z)',
@@ -69,6 +71,7 @@ export const LanguageFR = {
     displayTransactions: 'Afficher les transactions',
     filter: 'Filtres',
     newTransaction: 'Nouvelle transaction',
+    noTransactionsFounded: 'Aucune transaction n\'a été trouvée',
 
     // Filters
     orderBy: 'Trier par',

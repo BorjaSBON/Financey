@@ -217,26 +217,19 @@ const createStyles = (colors: ThemeColors) =>
             paddingBottom: Values.paddingBottom,
         },
 
-        amountInput: {
-            display: 'flex',
-            flexDirection: 'row',
-            columnGap: 0,
-            marginHorizontal: 'auto',
-            marginTop: 10,
-        },
-
         inputs: {
             display: 'flex',
             flexDirection: 'column',
             rowGap: 10,
-            marginVertical: 10,
+            marginBottom: 10,
+            marginTop: 20,
         },
 
         buttons: {
             display: 'flex',
             flexDirection: 'column',
             rowGap: 10,
-            marginTop: 15,
+            marginTop: 25,
             marginHorizontal: 'auto',
         },
         

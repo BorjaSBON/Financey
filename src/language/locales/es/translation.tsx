@@ -55,6 +55,7 @@ export const LanguageES = {
     categoryPlaceholder: 'Nombre de la categoría',
     errorCreateCategory: 'Error creando categoría',
     deleteCategoryTitle: '¿Estás seguro que quieres eliminar la categoría? Todas las transacciones relacionadas se perderán',
+    noCategoriesFounded: 'No se han encontrado categorías',
 
     // Filters
     nameHigher: 'Nombre (A a Z)',
@@ -70,6 +71,7 @@ export const LanguageES = {
     displayTransactions: 'Mostrar transacciones',
     filter: 'Filtros',
     newTransaction: 'Nueva transacción',
+    noTransactionsFounded: 'No se han encontrado transacciones',
 
     // Filters
     orderBy: 'Ordenar por',

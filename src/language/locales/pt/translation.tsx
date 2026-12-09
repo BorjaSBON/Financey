@@ -21,6 +21,7 @@ export const LanguagePT = {
     cancel: 'Cancelar',
     enter: 'Entrar',
     filterAction: 'Filtrar',
+    save: 'Guardar',
 
     concept: 'Conceito',
 
@@ -54,6 +55,7 @@ export const LanguagePT = {
     categoryPlaceholder: 'Nome da categoria',
     errorCreateCategory: 'Erro ao criar a categoria',
     deleteCategoryTitle: 'Tens a certeza de que queres eliminar a categoria? Todas as transações relacionadas serão perdidas',
+    noCategoriesFounded: 'Não foram encontradas categorias',
 
     // Filters
     nameHigher: 'Nome (A a Z)',
@@ -69,6 +71,7 @@ export const LanguagePT = {
     displayTransactions: 'Mostrar transações',
     filter: 'Filtros',
     newTransaction: 'Nova transação',
+    noTransactionsFounded: 'Não foram encontradas transações',
 
     // Filters
     orderBy: 'Ordenar por',

@@ -15,6 +15,7 @@ import { ThemedButton } from '@ui/themed-button';
 
 import TypeButtons from '@components/data/type-buttons';
 import { CategoryElement, NewCategory, FilterCategories, DisplayCategories } from '@components/configuration/category-element';
+import { EmptyElement } from '@components/common/empty-element';
 
 import { useCategories } from '@/src/hooks/useCategories';
 import { CategoriesFilters } from '@/src/types/category';
@@ -128,18 +129,20 @@ const Categories = () => {
                                 <View style={ styles.elementsScroll }>
                                     {   loadingCategories ? 
                                         <ActivityIndicator /> : 
-                                        <FlatList
-                                            data={ categories_selected }
-                                            keyExtractor={ (item) => item.id.toString() }
-                                            renderItem={({ item }) => {
-                                                return (<CategoryElement key={ item.name } title={ item.name } type={ item.type } onPress={ () => {
-                                                    router.push({
-                                                        pathname: '/categories/modify/[id]',
-                                                        params: { id: item.id.toString() },
-                                                    })
-                                                }} />)
-                                            }}
-                                        />
+                                        categories_selected && categories_selected.length > 0 ?
+                                            <FlatList
+                                                data={ categories_selected }
+                                                keyExtractor={ (item) => item.id.toString() }
+                                                renderItem={({ item }) => {
+                                                    return (<CategoryElement key={ item.name } title={ item.name } type={ item.type } onPress={ () => {
+                                                        router.push({
+                                                            pathname: '/categories/modify/[id]',
+                                                            params: { id: item.id.toString() },
+                                                        })
+                                                    }} />)
+                                                }}
+                                            />:
+                                            <EmptyElement title={ languages['noCategoriesFounded'] } />
                                     }
                                 </View>
                             </View>
