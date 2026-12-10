@@ -78,8 +78,8 @@ const RootLayoutContent = () => {
         <GestureHandlerRootView
             style={{ flex: 1, backgroundColor: colors.backgroundPrimary }}
         >
-            <BlankStack screenOptions={horizontalTransition} />
-            <StatusBar style={resolvedTheme === 'dark' ? 'light' : 'dark'} />
+            <BlankStack screenOptions={ horizontalTransition } />
+            <StatusBar style={ resolvedTheme === 'dark' ? 'light' : 'dark' } />
         </GestureHandlerRootView>
     );
 };

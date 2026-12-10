@@ -31,7 +31,7 @@ const LoginScreen = () => {
         useCallback(() => {
             const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
                 BackHandler.exitApp();
-                return true; // evita que se ejecute el retroceso normal
+                return true;
             });
 
             return () => subscription.remove();

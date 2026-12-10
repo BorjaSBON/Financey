@@ -66,7 +66,7 @@ export function ThemedSelectInputMini<T extends string = string>({ data, value, 
         <View>
             <View style={ styles.container }>
                 <Pressable ref={ selectRef } style={[ styles.select, { width: widthInput } ]} onPress={ openDropdown }>
-                    <ThemedText style={styles.selectedText} weight='regular'>{ selectedItem?.label ?? 'Select' }</ThemedText>
+                    <ThemedText style={ styles.selectedText } weight='regular'>{ selectedItem?.label ?? 'Select' }</ThemedText>
                 </Pressable>
             </View>
 

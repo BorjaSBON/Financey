@@ -85,7 +85,7 @@ export function FilterCategories({ onPress }: NewCategoryProp) {
             ]}
             onPress={ onPress }
         >
-            <FilterIcon size={ 20 } backgroundColor={ colors.iconColor } iconColor={colors.iconBackground} />
+            <FilterIcon size={ 20 } backgroundColor={ colors.iconColor } iconColor={ colors.iconBackground } />
             <ThemedText style={ styles.title } weight='regular'>{ languages['displayFilter'] }</ThemedText>
         </Pressable>
     );
@@ -107,7 +107,7 @@ export function DisplayCategories({ onPress }: NewCategoryProp) {
             ]}
             onPress={ onPress }
         >
-            <CategoriesIcon size={ 20 } backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+            <CategoriesIcon size={ 20 } backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
             <ThemedText style={ styles.title } weight='regular'>{ languages['displayCategories'] }</ThemedText>
         </Pressable>
     );

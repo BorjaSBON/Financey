@@ -106,14 +106,14 @@ const Categories = () => {
         <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
             <View style={ styles.container }>
                 <View style={ styles.sections }>
-                    <TypeButtons expenseActive={ expenseActive } expenseOnPress={ () => { setExpenseActive(true); } } incomeOnPress={ () => { setExpenseActive(false); } } />
+                    <TypeButtons expenseActive={ expenseActive } expenseOnPress={ () => { setExpenseActive(true); } } incomeOnPress={ () => { setExpenseActive(false); setBudget('') } } />
 
                     { displayFilter === false ? 
                         <>
                             <View style={ styles.section }>
                                 <ThemedText style={ styles.title } weight='medium'>{ languages['filter'] }</ThemedText>
                                 <View style={ styles.elements }>
-                                    <FilterCategories onPress={ ()=>{ setDisplayFilter(true); }} />
+                                    <FilterCategories onPress={ () => { setDisplayFilter(true); }} />
                                 </View>
                             </View>
                                 
@@ -160,10 +160,12 @@ const Categories = () => {
                                 <ThemedSelectInput data={ dropDownListOrder } value={ order } onSelect={ (item) => { setOrder(item.value); } } />
                             </View>
 
-                            <View style={ styles.section }>
-                                <ThemedText style={ styles.title } weight='medium'>{ languages['budget'] }</ThemedText>
-                                <ThemedSelectInput data={ dropDownListBudget } value={ budget } onSelect={ (item) => { setBudget(item.value); } } />
-                            </View>
+                            { expenseActive === true &&
+                                <View style={ styles.section }>
+                                    <ThemedText style={ styles.title } weight='medium'>{ languages['budget'] }</ThemedText>
+                                    <ThemedSelectInput data={ dropDownListBudget } value={ budget } onSelect={ (item) => { setBudget(item.value); } } />
+                                </View>
+                            }
 
                             <View style={ styles.button }>
                                 <ThemedButton label={ languages['filterAction'] } type='default' onPress={ () => { setDisplayFilter(false); } } />

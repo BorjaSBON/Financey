@@ -43,7 +43,7 @@ export function ConfThemeSelect() {
                 pressed ? { backgroundColor: colors.hoverElement } : { backgroundColor: 'transparent' },
             ]}
         >
-            <ThemedText style={styles.title} weight='regular'>{ languages['theme'] }</ThemedText>
+            <ThemedText style={ styles.title } weight='regular'>{ languages['theme'] }</ThemedText>
             <ThemedSelectInputMini data={ dataSelect } value={ valueSelect } widthInput={ 80 } onSelect={ onSelect }/>
         </Pressable>
     );

@@ -39,7 +39,7 @@ const UnderConstruction = () => {
                                         pressed ? { backgroundColor: colors.hoverElement } : { backgroundColor: 'transparent' },
                                     ]}
                                 >
-                                    <HelpIcon size={ 18 } backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+                                    <HelpIcon size={ 18 } backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
                                     <ThemedText style={ styles.elementText } weight='regular'>{ languages['futureInformation'] }</ThemedText>
                                 </Pressable>
                             </View>
@@ -52,7 +52,7 @@ const UnderConstruction = () => {
                                             pressed ? { backgroundColor: colors.hoverElement } : { backgroundColor: 'transparent' },
                                         ]}
                                     >
-                                        <HelpIcon size={ 18 } backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+                                        <HelpIcon size={ 18 } backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
                                         <ThemedText style={ styles.elementText } weight='regular'>{ information01 }</ThemedText>
                                     </Pressable>
                                 </View>
@@ -66,7 +66,7 @@ const UnderConstruction = () => {
                                             pressed ? { backgroundColor: colors.hoverElement } : { backgroundColor: 'transparent' },
                                         ]}
                                     >
-                                        <HelpIcon size={ 18 } backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+                                        <HelpIcon size={ 18 } backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
                                         <ThemedText style={ styles.elementText } weight='regular'>{ information02 }</ThemedText>
                                     </Pressable>
                                 </View>

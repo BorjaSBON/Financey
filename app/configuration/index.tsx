@@ -45,9 +45,7 @@ const ConfigurationScreen = () => {
     // CHANGE USERNAME ACTION
     // Get the username
     useEffect(() => {
-        if (profile) {
-            setUsername(profile.username);
-        }
+        if (profile) setUsername(profile.username);
     }, [profile]);
     
     // Button action
@@ -56,9 +54,7 @@ const ConfigurationScreen = () => {
         setChangeUsernamePopup(false);
 
         // Check if the username if filled
-        if (username === '') {
-            return;
-        }
+        if (username === '') return;
 
         setError(null);
 

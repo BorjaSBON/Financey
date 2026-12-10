@@ -58,6 +58,6 @@ const styles = StyleSheet.create({
     icon: {
         width: 25,
         height: 25,
-        transform: [{scale: 0.75}]
+        transform: [{ scale: 0.75 }]
     }
 });

@@ -7,7 +7,15 @@ import { useTheme } from '@theme/useTheme';
 
 import { ThemedText } from '@ui/themed-text';
 
-export function EmptyElement({ title, onPress }: { title: string, onPress?: () => void; }) {
+interface Props {
+    // Variables
+    title: string
+
+    // Methods
+    onPress?: () => void;
+}
+
+export function EmptyElement({ title, onPress }: Props) {
     // Theme
     const { colors } = useTheme();
     const styles = createStyles(colors);

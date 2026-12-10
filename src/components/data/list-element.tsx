@@ -134,7 +134,7 @@ export function FilterTransactions({ onPress }: NewTransactionProp) {
             ]}
             onPress={ onPress }
         >
-            <FilterIcon size={ 20 } backgroundColor={ colors.iconColor } iconColor={colors.iconBackground} />
+            <FilterIcon size={ 20 } backgroundColor={ colors.iconColor } iconColor={ colors.iconBackground } />
             <ThemedText style={ styles.title } weight='regular'>{ languages['displayFilter'] }</ThemedText>
         </Pressable>
     );
@@ -156,7 +156,7 @@ export function DisplayTransactions({ onPress }: NewTransactionProp) {
             ]}
             onPress={ onPress }
         >
-            <ListIcon size={ 20 } backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+            <ListIcon size={ 20 } backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
             <ThemedText style={ styles.title } weight='regular'>{ languages['displayTransactions'] }</ThemedText>
         </Pressable>
     );

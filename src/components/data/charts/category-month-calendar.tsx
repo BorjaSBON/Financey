@@ -111,7 +111,7 @@ const CategoryMonthCalendar = ({ year, month, categoryID }: Props) => {
                                 onPress={ () => { setSelectedDay(date.date?.dateString || ''); setExpenseDay(amount); } }
                                 style={ styles.dayContainer }
                             >
-                                {amount > 0 && (
+                                { amount > 0 && (
                                     <View
                                         style={{
                                             position: 'absolute',

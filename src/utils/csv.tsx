@@ -8,7 +8,7 @@ export function convertToCSV<T extends Record<string, any>>(data: T[]): string {
 
         const stringValue = String(value);
 
-        return `"${stringValue.replace(/"/g, '""')}"`;
+        return `"${ stringValue.replace(/"/g, '""') }"`;
     };
 
     const rows = data.map(item => headers.map(header => escapeValue(item[header])).join(';'));

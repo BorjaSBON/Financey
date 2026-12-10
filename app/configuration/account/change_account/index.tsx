@@ -57,7 +57,7 @@ const AccountInformation = () => {
                                     {
                                         profiles.map((profile) => ( 
                                             profile.active === 1 || 
-                                            <AccountElement key={profile.id.toString() } username={ profile?.username || languages['username'] } last_action_date={ profile?.last_action_date || 'DD/MM/YYYY' } active={ profile?.active || 0 } onPress={ async () => {
+                                            <AccountElement key={ profile.id.toString() } username={ profile?.username || languages['username'] } last_action_date={ profile?.last_action_date || 'DD/MM/YYYY' } active={ profile?.active || 0 } onPress={ async () => {
                                                 await logout();
                                                 await loginById(profile.id);
                                                 router.push('/');

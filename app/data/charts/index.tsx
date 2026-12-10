@@ -103,7 +103,7 @@ const DataCharts = () => {
     if (year === null || month === null || !selectedPeriod || availablePeriods.length === 0) {
         return (
             <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-                <View style={styles.container}>
+                <View style={ styles.container }>
                     <BalanceResume squareEnable={ false } />
                     <ThemedText style={ styles.noData } weight='regular'>{ languages['noTransactions'] }</ThemedText>
                 </View>
@@ -113,7 +113,7 @@ const DataCharts = () => {
 
     return (
         <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-            <View style={styles.container}>
+            <View style={ styles.container }>
                 <ScrollView>
                     <View style={ styles.sections }>
                         <View>
@@ -122,7 +122,7 @@ const DataCharts = () => {
 
                         <View style={ styles.section }>
                             <YearsPeriod range={ availablePeriods.map(period => period.year) } onChange={ handleYearChange } />
-                            <BalanceResume squareEnable={ false } from={new Date(Date.UTC(year, 0, 1)).toISOString() } to={ new Date(Date.UTC(year+1, 0, 1)).toISOString() } />
+                            <BalanceResume squareEnable={ false } from={ new Date(Date.UTC(year, 0, 1)).toISOString() } to={ new Date(Date.UTC(year+1, 0, 1)).toISOString() } />
 
                             { resumeActive ? <MonthlyBarChart year={ year } /> : <EvolutionBarChart year={ year } /> }
                         </View>

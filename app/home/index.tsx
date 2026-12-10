@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { StyleSheet, View, ActivityIndicator, ScrollView, Pressable, BackHandler  } from 'react-native';
-import { router, useNavigation, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Values } from '@constants/values';
@@ -126,23 +126,23 @@ const HomeScreen = () => {
                             <ThemedText style={ styles.title } weight='medium'>{ languages['actions'] }</ThemedText>
                             <View style={ styles.actionElements }>
                                 <Pressable onPress={ () => router.push('/data/charts') }>
-                                    <ChartsIcon backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+                                    <ChartsIcon backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
                                 </Pressable>
 
                                 <Pressable onPress={ () => router.push('/data/list') }>
-                                    <ListIcon backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+                                    <ListIcon backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
                                 </Pressable>
 
                                 <Pressable onPress={ () => router.push('/data/add') }>
-                                    <AddIcon size={ 44 } backgroundColor={ colors.iconColor } iconColor={colors.iconBackground} />
+                                    <AddIcon size={ 44 } backgroundColor={ colors.iconColor } iconColor={ colors.iconBackground } />
                                 </Pressable>
 
                                 <Pressable onPress={ () => router.push('/categories/list') }>
-                                    <CategoriesIcon backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+                                    <CategoriesIcon backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
                                 </Pressable>
 
                                 <Pressable onPress={ () => router.push('/configuration') }>
-                                    <ConfIcon backgroundColor={ colors.iconBackground } iconColor={colors.iconColor} />
+                                    <ConfIcon backgroundColor={ colors.iconBackground } iconColor={ colors.iconColor } />
                                 </Pressable>
                             </View>
                         </View>
@@ -164,7 +164,7 @@ const HomeScreen = () => {
                         <View style={ styles.section }>
                             <ThemedText style={ styles.title } weight='medium'>{ languages['lastAction'] }</ThemedText>
                             <View style={ styles.lastActionElement }>
-                                <ThemedText style={ styles.name } weight='regular'>{ profile?.last_action || 'name' in languages ? languages[profile?.last_action as keyof typeof languages] : languages['name']}</ThemedText>
+                                <ThemedText style={ styles.name } weight='regular'>{ profile?.last_action || 'name' in languages ? languages[profile?.last_action as keyof typeof languages] : languages['name'] }</ThemedText>
                                 <ThemedText style={ styles.date } weight='light'>{ lastActionDate }</ThemedText>
                             </View>
                         </View>

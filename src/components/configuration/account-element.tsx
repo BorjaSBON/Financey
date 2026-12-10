@@ -37,7 +37,7 @@ export const stringToPastelColor = (username: string) => {
     const saturation = 60;
     const lightness = 80;
 
-    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+    return `hsl(${ hue }, ${ saturation }%, ${ lightness }%)`;
 };
 
 export function AccountElement({ username, last_action_date, active, onPress }: AccountProps) {
@@ -60,7 +60,7 @@ export function AccountElement({ username, last_action_date, active, onPress }: 
             ]}
             onPress={ onPress }
         >
-            <View style={[ styles.icon, {backgroundColor: stringToPastelColor(username)} ]}>
+            <View style={[ styles.icon, { backgroundColor: stringToPastelColor(username) } ]}>
                 <ThemedText style={ styles.letter } weight='semiBold'>{ username[0].toUpperCase() }</ThemedText>
             </View>
             <View style={ styles.information }>

@@ -58,7 +58,7 @@ export default function Input({ name, type='text', addButton=false, params={}, o
                         { optional === true && <ThemedText style={ styles.title } weight='regular'> ({ languages['optional'] })</ThemedText> }
                     </ThemedText>
                     <Pressable onPress={ () => router.push({ pathname: '/categories/add', params: params, }) }>
-                        <AddIcon size={ 14 } backgroundColor={ colors.iconColor } iconColor={colors.iconBackground} />
+                        <AddIcon size={ 14 } backgroundColor={ colors.iconColor } iconColor={ colors.iconBackground } />
                     </Pressable>
                 </View> : 
                 <ThemedText style={ styles.title } weight='medium'>

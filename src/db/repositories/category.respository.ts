@@ -51,7 +51,7 @@ export async function getAll(filters: CategoriesFilters={}): Promise<Category[]>
     const column = orderColumns[orderBy];
     const direction = order === 'ASC' ? 'ASC' : 'DESC';
 
-    query += ` ORDER BY ${column} ${direction}`;
+    query += ` ORDER BY ${ column } ${ direction }`;
 
     const rows = await db.getAllAsync(query, ...params);
 

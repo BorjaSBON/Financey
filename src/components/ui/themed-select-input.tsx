@@ -12,6 +12,7 @@ import MoreIcon from '@assets/more.svg';
 type DropdownItem = {
     label: string;
     value: string;
+    type?: string;
 };
 
 interface DropdownProps {
@@ -70,9 +71,14 @@ export function ThemedSelectInput({ data, value, maxHeight=390, onSelect }: Drop
 
     return (
         <View>
-            <View style={styles.container}>
+            <View style={ styles.container }>
                 <Pressable ref={ selectRef } style={ styles.select } onPress={ openDropdown }>
-                    <ThemedText style={[ styles.selectedText, !selectedItem?.label && { color: colors.inputFontPlaceholder } ]} weight='regular'>{ selectedItem?.label ?? languages['select'] }</ThemedText>
+                    <View style={ styles.selectedOptionBox }>
+                        { selectedItem && selectedItem.type && 
+                            <View style={[ styles.color, selectedItem.type === 'expense' ? { backgroundColor: colors.negative } : { backgroundColor: colors.positive } ]} />
+                        }
+                        <ThemedText style={[ styles.selectedText, !selectedItem?.label && { color: colors.inputFontPlaceholder } ]} weight='regular'>{ selectedItem?.label ?? languages['select'] }</ThemedText>
+                    </View>
                     <MoreIcon style={ open ? styles.iconOpen : styles.iconClose } color={ colors.iconBackground } />
                 </Pressable>
             </View>
@@ -110,7 +116,11 @@ export function ThemedSelectInput({ data, value, maxHeight=390, onSelect }: Drop
                                         item.value === value && styles.selectedOption,
                                     ]}
                                     onPress={ () => handleSelect(item) }
+                                    key={ item.value }
                                 >
+                                    { item.type &&
+                                        <View style={[ styles.color, item.type === 'expense' ? { backgroundColor: colors.negative } : { backgroundColor: colors.positive } ]} />
+                                    }
                                     <ThemedText style={[ styles.optionText, item.value === value && styles.selectedOptionText ]} weight='regular'>{ item.label }</ThemedText>
                                 </Pressable>
                             )}
@@ -146,6 +156,12 @@ const createStyles = (colors: ThemeColors) =>
             color: colors.inputFont,
         },
 
+        selectedOptionBox: {
+            display: 'flex',
+            flexDirection: 'row',
+            columnGap: 10,
+        },
+
         modalContainer: {
             flex: 1,
         },
@@ -169,18 +185,30 @@ const createStyles = (colors: ThemeColors) =>
         },
 
         option: {
+            display: 'flex',
+            flexDirection: 'row',
+            columnGap: 10,
             height: 32,
             paddingHorizontal: 15,
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
+            alignContent: 'center',
         },
 
         selectedOption: {
             backgroundColor: colors.inputBackground,
         },
+        
+        color: {
+            width: 10,
+            height: 10,
+            borderRadius: 2,
+            marginVertical: 'auto',
+        },
 
         optionText: {
             fontSize: 11,
             color: colors.inputFontPlaceholder,
+            textAlignVertical: 'center',
         },
 
         selectedOptionText: {

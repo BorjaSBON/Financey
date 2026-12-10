@@ -91,7 +91,7 @@ const ExportData = () => {
         let finalFileName = fileName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60);
 
         if (extension === 'json') {
-            await exportDataToJson(data, fileName === '' ? 'Financey_backup.json' : `${finalFileName}.json`);
+            await exportDataToJson(data, fileName === '' ? 'Financey_backup.json' : `${ finalFileName }.json`);
         } else if (extension === 'csv') {
             await exportDataToCsv(data, fileName === '' ? 'Financey_backup' : finalFileName);
         }

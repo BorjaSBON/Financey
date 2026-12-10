@@ -22,7 +22,6 @@ export default function AppInformation() {
 
     // Data of the system
     const appVersion = Application.nativeApplicationVersion;
-    const buildVersion = Application.nativeBuildVersion;
     const os = Platform.OS;
     const urlCreator = 'https://www.borjasbon.com';
     const urlRepository = 'https://github.com/BorjaSBON/Financey';

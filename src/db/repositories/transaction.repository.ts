@@ -102,7 +102,7 @@ export async function getAll(filters: TransactionFilters={}): Promise<Transactio
     const column = orderColumns[orderBy];
     const direction = order === 'ASC' ? 'ASC' : 'DESC';
 
-    query += ` ORDER BY ${column} ${direction}`;
+    query += ` ORDER BY ${ column } ${ direction }`;
 
     // Order
     if (orderBy === 'date') {

@@ -56,8 +56,8 @@ export async function exportDataToCsv(data: Props, fileName: string='Financey_ba
         const categoriesCSV = '\uFEFF' + convertToCSV(data.data.categories);
         const transactionsCSV = '\uFEFF' + convertToCSV(data.data.transactions);
 
-        const categoriesFileName = `${fileName}_categories.csv`;
-        const transactionsFileName = `${fileName}_transactions.csv`;
+        const categoriesFileName = `${ fileName }_categories.csv`;
+        const transactionsFileName = `${ fileName }_transactions.csv`;
 
         // Android
         if (Platform.OS === 'android') {

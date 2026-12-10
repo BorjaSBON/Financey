@@ -199,7 +199,7 @@ const DataAdd = () => {
                         <View style={ styles.amountUnderline } />
                     </View>
 
-                    <ThemedText style={styles.amountUnit} weight="regular"> { currencyInfo.symbol }</ThemedText>
+                    <ThemedText style={ styles.amountUnit } weight="regular"> { currencyInfo.symbol }</ThemedText>
                 </View>
 
                 <View style={ styles.inputs }>

@@ -67,8 +67,8 @@ const DataList = () => {
     // Filters content
     const dropDownListType = [
         { label: languages['all'], value: '' },
-        { label: languages['incomes'], value: 'income' },
-        { label: languages['expenses'], value: 'expense' },
+        { label: languages['incomes'], value: 'income', type: 'income' },
+        { label: languages['expenses'], value: 'expense', type: 'expense' },
     ];
 
     const dropDownListOrder = [
@@ -80,14 +80,15 @@ const DataList = () => {
 
     let categories_selected = categories;
     if (type != '') categories_selected = categories.filter(item => item.type === (type == 'expense' ? 'expense' : 'income'));
-    let dropDownListCategory = categories_selected.map((item) => {
-        const typeLabel = item.type === 'expense' ? languages['expenses_letter'] : languages['incomes_letter'];
-        
+    let dropDownListCategory = [{ label: languages['all'], value: '' }];
+
+    dropDownListCategory.push(...categories_selected.map((item) => {
         return {
-            label: `${typeLabel} - ${item.name}`,
+            label: item.name,
             value: String(item.id),
+            type: item.type,
         };
-    });
+    }));
 
     // Function to add headers to the transactions
     const addMonthHeaders = (transactionsRaw: any[]) => {
@@ -97,12 +98,12 @@ const DataList = () => {
         for (const transaction of transactionsRaw) {
             const date = new Date(transaction.date);
 
-            const monthKey = `${date.getFullYear()}-${date.getMonth()}`;
+            const monthKey = `${ date.getFullYear() }-${ date.getMonth() }`;
 
             if (monthKey !== previousMonth) {
                 result.push({
                     type: 'header',
-                    id: `month-${monthKey}`,
+                    id: `month-${ monthKey }`,
                     title: date.toLocaleDateString(languages['dateFormat'], {
                         month: 'long',
                         year: 'numeric',
@@ -234,7 +235,7 @@ const DataList = () => {
 
                             <View style={ styles.section }>
                                 <ThemedText style={ styles.title } weight='medium'>{ languages['type'] }</ThemedText>
-                                <ThemedSelectInput data={ dropDownListType } value={ type } onSelect={ (item) => { 
+                                <ThemedSelectInput data={ dropDownListType } value={ type } onSelect={ (item) => {
                                     setType(item.value as "" | "income" | "expense");
                                     setCategoryId('');
                                 }} />

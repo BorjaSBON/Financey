@@ -12,7 +12,7 @@ export function getLevel(spent: number, budget: number): Level {
     return 'none';
 }
 
-export async function checkBudgetAfterTransaction(categoryId: number, exceededLocale: {title: string, message: string}, warningLocale: {title: string, message: string}) {
+export async function checkBudgetAfterTransaction(categoryId: number, exceededLocale: { title: string, message: string }, warningLocale: { title: string, message: string }) {
     const db = await dbPromise;
 
     const month = new Date().toISOString().slice(0, 7);
@@ -88,13 +88,13 @@ export async function checkBudgetAfterTransaction(categoryId: number, exceededLo
     if (level === 'exceeded') {
         await sendLocalNotification(
             exceededLocale.title,
-            `${cat.name}: ${exceededLocale.message}`,
+            `${ cat.name }: ${ exceededLocale.message }`,
         );
     } else {
         const pct = Math.round((spent / cat.budget) * 100);
         await sendLocalNotification(
             warningLocale.title,
-            `${cat.name}: ${warningLocale.message} (${pct}%)`,
+            `${ cat.name }: ${ warningLocale.message } (${pct}%)`,
         );
     }
 }
