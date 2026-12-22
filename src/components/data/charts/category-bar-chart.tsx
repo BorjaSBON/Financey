@@ -14,6 +14,8 @@ import { ThemedText } from '@ui/themed-text';
 import { useTransactions } from '@/src/hooks/useTransactions';
 import { useCategories } from '@/src/hooks/useCategories';
 
+import { InfoTooltip } from '@components/common/info-tooltip';
+
 interface Props {
     // Variables
     year: number,
@@ -99,6 +101,10 @@ const CategoryBarChart = ({ year, categoryID }: Props) => {
     return (
         <View style={ styles.container }>
             <View style={ styles.containerChart } onLayout={ handleLayout }>
+                <View style={ styles.infoTip }>
+                    <InfoTooltip title={ languages['categoryBar'] } description={ languages['categoryBarDescription'] }/>
+                </View>
+
                 <BarChart
                     key={ `category-${ year }-${ categoryID }-${ JSON.stringify(lineData) }` }
                     data={ lineData.map(d => ({ value: d.value, frontColor: d.frontColor, label: d.label, labelWidth: d.labelWidth })) }
@@ -189,6 +195,12 @@ const createStyles = (colors: ThemeColors) =>
 
         budgetTextCurrency: {
             fontSize: 12,
+        },
+
+        infoTip: {
+            position: 'absolute',
+            top: 0,
+            right: 0,
         },
     }
 );

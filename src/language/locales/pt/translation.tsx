@@ -219,4 +219,18 @@ export const LanguagePT = {
     exceededMessage: 'Excedeste o orçamento deste mês',
     warningTitle: 'Perto do limite',
     warningMessage: 'Estás prestes a exceder o orçamento deste mês',
+
+    // HELPERS
+    monthlyBalance: 'Balanço mensal',
+    monthlyBalanceDescription: 'Este gráfico mostra as receitas (verde) e as despesas (vermelho) registadas em cada mês do ano.',
+    balancePie: 'Receitas versus despesas',
+    balancePieDescription: 'Este gráfico mostra a percentagem que as despesas (vermelho) representam em relação às receitas (verde) durante um determinado mês.',
+    categoriesPie: 'Resumo das categorias',
+    categoriesPieDescription: 'Este gráfico mostra as despesas ou as receitas discriminadas por categoria durante um determinado mês.',
+    monhtlyEvolution: 'Evolução mensal',
+    monthlyEvolutionDescription: 'Este gráfico mostra o aumento ou a diminuição do saldo (receitas - despesas) ao longo dos meses.',
+    categoryBar: 'Evolução da categoria',
+    categoryBarDescription: 'Este gráfico mostra a evolução das despesas ao longo do ano, indicando se foi definido um orçamento.',
+    calendar: 'Calendário',
+    calendarDescription: 'Este calendário mostra os montantes gastos ao longo do mês. Se selecionares uma data, são apresentadas as despesas desse dia.',
 }

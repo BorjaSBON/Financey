@@ -46,6 +46,7 @@ export interface ThemeColors {
     // Icon
     iconColor: string;
     iconBackground: string;
+    iconBackgroundSecondary: string;
 
     // Charts
     chartRulesColor: string;
@@ -105,6 +106,7 @@ export const LightColors: ThemeColors = {
     // Icon
     iconColor: '#FFFFFF',
     iconBackground: '#111A30',
+    iconBackgroundSecondary: '#111A3080',
 
     // Charts
     chartRulesColor: '#0F172A0D',
@@ -164,6 +166,7 @@ export const DarkColors: ThemeColors = {
     // Icon
     iconColor: '#111A30',
     iconBackground: '#FFFFFF',
+    iconBackgroundSecondary: '#FFFFFFA0',
 
     // Charts
     chartRulesColor: '#FFFFFF0D',
@@ -223,6 +226,7 @@ export const PixieColors: ThemeColors = {
     // Icon
     iconColor: '#FFFFFF',
     iconBackground: '#111A30',
+    iconBackgroundSecondary: '#111A3080',
 
     // Charts
     chartRulesColor: '#0F172A0D',

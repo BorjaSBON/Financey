@@ -10,6 +10,8 @@ import { useLanguage } from '@language/useLanguage';
 
 import { useTransactions } from '@/src/hooks/useTransactions';
 
+import { InfoTooltip } from '@components/common/info-tooltip';
+
 interface Props {
     // Variables
     year: number,
@@ -60,6 +62,10 @@ const BalancePieChart = ({ year, month }: Props) => {
 
     return (
         <View style={ styles.container }>
+            <View style={ styles.infoTip }>
+                <InfoTooltip title={ languages['balancePie'] } description={ languages['balancePieDescription'] }/>
+            </View>
+            
             <PieChart
                 donut
                 semiCircle
@@ -118,6 +124,13 @@ const createStyles = (colors: ThemeColors) =>
         centerLabelValueUnit: {
             color: colors.fontPrimary,
             fontSize: 11,
+        },
+
+        infoTip: {
+            position: 'absolute',
+            top: 5,
+            right: 0,
+            zIndex: 1,
         },
     }
 );

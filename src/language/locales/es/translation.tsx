@@ -219,4 +219,18 @@ export const LanguageES = {
     exceededMessage: 'Has superado el presupuesto de este mes',
     warningTitle: 'Cerca del límite',
     warningMessage: 'Estás cerca de superar el presupuesto de este mes',
+
+    // HELPERS
+    monthlyBalance: 'Balance mensual',
+    monthlyBalanceDescription: 'En esta gráfica se muestran los ingresos (verde) y gastos (rojo) realizados cada mes del año.',
+    balancePie: 'Ingresos vs Gastos',
+    balancePieDescription: 'En esta gráfica se muestra el porcentaje que representan los gastos (rojo) frente a los ingresos (verde) en un mes en concreto.',
+    categoriesPie: 'Resumen de categorías',
+    categoriesPieDescription: 'En esta gráfica se muestra los gastos o ingresos desglosados por categorías en un mes en concreto.',
+    monhtlyEvolution: 'Evolución mensual',
+    monthlyEvolutionDescription: 'En esta gráfica se muestra como incrementa/decrementa el balance (ingresos - gastos) a lo largo de los meses.',
+    categoryBar: 'Evolución de la Categoría',
+    categoryBarDescription: 'En esta gráfica se muestra la evolución de los gastos a lo largo del año, mostrando si está definido el presupuesto.',
+    calendar: 'Calendario',
+    calendarDescription: 'En este calendario se muestran las cantidades gastados a lo largo del mes. Si se selecciona una fecha se muestra el gasto de ese día en concreto.',
 }

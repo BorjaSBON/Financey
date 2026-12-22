@@ -13,6 +13,8 @@ import { ThemedText } from '@ui/themed-text';
 
 import { useTransactions } from '@/src/hooks/useTransactions';
 
+import { InfoTooltip } from '@components/common/info-tooltip';
+
 interface Props {
     // Variables
     year: number,
@@ -128,6 +130,10 @@ const CategoriesCharts = ({ year, month, type }: Props) => {
     return (
         <View style={ styles.container }>
             <View style={ styles.containerDonut }>
+                <View style={ styles.infoTip }>
+                    <InfoTooltip title={ languages['categoriesPie'] } description={ languages['categoriesPieDescription'] }/>
+                </View>
+
                 <PieChart
                     key={ `categories-pie-${year}-${month}-${type}-${JSON.stringify(chartPieData)}` }
                     data={ chartPieData }
@@ -258,6 +264,13 @@ const createStyles = (colors: ThemeColors) =>
         verticalLabelText: {
             color: colors.fontSecondary,
             fontSize: 10,
+        },
+
+        infoTip: {
+            position: 'absolute',
+            top: 5,
+            right: 0,
+            zIndex: 1,
         },
     }
 );

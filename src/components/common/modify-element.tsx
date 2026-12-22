@@ -59,7 +59,7 @@ export default function ModifyElement({ active=false, title='Modify element', ti
 }
 
 const createStyles = (colors: ThemeColors) =>
-    StyleSheet.create({        
+    StyleSheet.create({
         container: {
             flex: 1,
             justifyContent: 'flex-end',

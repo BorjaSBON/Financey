@@ -219,4 +219,18 @@ export const LanguageFR = {
     exceededMessage: 'Tu as dépassé le budget de ce mois-ci',
     warningTitle: 'Presque à la limite',
     warningMessage: 'Tu es sur le point de dépasser le budget de ce mois-ci',
+
+    // HELPERS
+    monthlyBalance: 'Bilan mensuel',
+    monthlyBalanceDescription: 'Ce graphique présente les recettes (vert) et les dépenses (rouge) enregistrées chaque mois de l\'année.',
+    balancePie: 'Recettes vs dépenses',
+    balancePieDescription: 'Ce graphique montre le pourcentage que représentent les dépenses (rouge) par rapport aux recettes (vert) au cours d\'un mois donné.',
+    categoriesPie: 'Résumé des catégories',
+    categoriesPieDescription: 'Ce graphique présente les dépenses ou les recettes ventilées par catégorie au cours d\'un mois donné.',
+    monhtlyEvolution: 'Évolution mensuelle',
+    monthlyEvolutionDescription: 'Ce graphique montre l\'augmentation ou la diminution du solde (recettes - dépenses) au fil des mois.',
+    categoryBar: 'Évolution de la catégorie',
+    categoryBarDescription: 'Ce graphique présente l\'évolution des dépenses au cours de l\'année, en indiquant si un budget a été défini.',
+    calendar: 'Calendrier',
+    calendarDescription: 'Ce calendrier présente les montants dépensés au cours du mois. Si vous sélectionnez une date, les dépenses de ce jour-là s\'affichent',
 }

@@ -23,6 +23,7 @@ import CategoriesCharts from '@components/data/charts/categories-charts';
 import EvolutionBarChart from '@components/data/charts/evolution-bar-chart';
 import CategoryBarChart from '@components/data/charts/category-bar-chart';
 import CategoryMonthCalendar from '@components/data/charts/category-month-calendar';
+import { InfoTooltip } from '@components/common/info-tooltip';
 
 import { useTransactions } from '@/src/hooks/useTransactions';
 import { useCategories } from '@/src/hooks/useCategories';
@@ -121,7 +122,13 @@ const DataCharts = () => {
                         </View>
 
                         <View style={ styles.section }>
-                            <YearsPeriod range={ availablePeriods.map(period => period.year) } onChange={ handleYearChange } />
+                            <View style={{ width: '100%' }}>
+                                <YearsPeriod range={ availablePeriods.map(period => period.year) } onChange={ handleYearChange } />
+                                
+                                <View style={ styles.infoTip }>
+                                    <InfoTooltip title={ resumeActive ? languages['monthlyBalance'] : languages['monhtlyEvolution'] } description={ resumeActive ? languages['monthlyBalanceDescription'] : languages['monthlyEvolutionDescription'] }/>
+                                </View>
+                            </View>
                             <BalanceResume squareEnable={ false } from={ new Date(Date.UTC(year, 0, 1)).toISOString() } to={ new Date(Date.UTC(year+1, 0, 1)).toISOString() } />
 
                             { resumeActive ? <MonthlyBarChart year={ year } /> : <EvolutionBarChart year={ year } /> }
@@ -137,7 +144,15 @@ const DataCharts = () => {
                         }
 
                         <View style={ styles.section }>
-                            <YearsPeriod range={ selectedPeriod.months } months onChange={ setMonth } />
+                            <View style={{ width: '100%' }}>
+                                <YearsPeriod range={ selectedPeriod.months } months onChange={ setMonth } />
+                                
+                                { !resumeActive &&
+                                    <View style={ styles.infoTip }>
+                                        <InfoTooltip title={ languages['calendar'] } description={ languages['calendarDescription'] }/>
+                                    </View>
+                                }
+                            </View>
                             { resumeActive && <BalanceResume squareEnable={ false } from={ new Date(Date.UTC(year, month-1, 1)).toISOString() } to={ new Date(Date.UTC(year, month, 1)).toISOString() } /> }
                             { resumeActive ? <BalancePieChart year={ year } month={ month } /> : categoryID !== undefined && <CategoryMonthCalendar year={ year } month={ month } categoryID={ categoryID }/> }
                         </View>
@@ -182,6 +197,13 @@ const createStyles = (colors: ThemeColors) =>
         noData: {
             marginHorizontal: 'auto',
             marginVertical: 15,
+        },
+        
+        infoTip: {
+            position: 'absolute',
+            top: 8.5,
+            right: Values.paddingApp,
+            zIndex: 1,
         },
     }
 );

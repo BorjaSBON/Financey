@@ -219,4 +219,18 @@ export const LanguageEN = {
     exceededMessage: 'You have gone over your budget this month',
     warningTitle: 'Close to the limit',
     warningMessage: 'You are close to your budget this month',
+
+    // HELPERS
+    monthlyBalance: 'Monthly balance',
+    monthlyBalanceDescription: 'This chart shows the income (green) and expenses (red) for each month of the year.',
+    balancePie: 'Income vs Expenses',
+    balancePieDescription: 'This chart shows the percentage of expenses (red) relative to income (green) for a specific month.',
+    categoriesPie: 'Category Summary',
+    categoriesPieDescription: 'This chart shows income and expenses broken down by category for a specific month.',
+    monhtlyEvolution: 'Monthly evolution',
+    monthlyEvolutionDescription: 'This chart shows how the balance (income - expenses) increases or decreases over the months.',
+    categoryBar: 'Category evolution',
+    categoryBarDescription: 'This chart shows the evolution in expenses over the course of the year, indicating whether a budget has been set.',
+    calendar: 'Calendar',
+    calendarDescription: 'This calendar shows the amounts spent throughout the month. Selecting a date displays the expenses for that specific day.',
 }
